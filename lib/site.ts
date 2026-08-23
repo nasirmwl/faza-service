@@ -19,8 +19,56 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
+];
+
+export const plans = [
+  {
+    name: "Starter",
+    price: "149",
+    unit: "per visit",
+    description: "Best for a single fix — leaks, hardware, or a quick repair.",
+    featured: false,
+    features: [
+      "Up to 2 hours on site",
+      "One repair category",
+      "Same-week scheduling",
+      "Written quote before work",
+      "Clean-up included",
+    ],
+  },
+  {
+    name: "Home Care",
+    price: "249",
+    unit: "per visit",
+    description: "Our most booked package for homes that need a few jobs done right.",
+    featured: true,
+    features: [
+      "Up to 4 hours on site",
+      "Two repair categories",
+      "Priority scheduling",
+      "Parts sourcing help",
+      "Clean-up included",
+      "30-day workmanship warranty",
+    ],
+  },
+  {
+    name: "Full House",
+    price: "449",
+    unit: "per visit",
+    description: "A full-day visit for larger punch lists and multi-trade work.",
+    featured: false,
+    features: [
+      "Full-day visit",
+      "Multiple trades in one trip",
+      "Next-available slot",
+      "Dedicated project lead",
+      "Follow-up visit included",
+      "90-day workmanship warranty",
+    ],
+  },
 ];
 
 export const services = [

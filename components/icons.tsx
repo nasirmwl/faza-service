@@ -222,3 +222,17 @@ export function CloseIcon({ className, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function CheckIcon({ className, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <path
+        d="M20 6.5 9.5 17 4 11.5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

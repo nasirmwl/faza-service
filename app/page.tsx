@@ -3,6 +3,7 @@ import {
   BlogSection,
   BudgetCta,
   Hero,
+  PricingSection,
   ServicesSection,
   TestimonialsSection,
   WhyUsSection,
@@ -15,6 +16,7 @@ export default function Home() {
       <AboutSection />
       <WhyUsSection />
       <ServicesSection />
+      <PricingSection />
       <BudgetCta />
       <TestimonialsSection />
       <BlogSection />

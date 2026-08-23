@@ -1,11 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { Button } from "./ui";
-import { services } from "@/lib/site";
+import { plans, services } from "@/lib/site";
 
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
+  return (
+    <Suspense>
+      <QuoteFormFields compact={compact} />
+    </Suspense>
+  );
+}
+
+function QuoteFormFields({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false);
+  const searchParams = useSearchParams();
+  const selectedPlan = searchParams.get("plan") ?? "";
 
   if (sent) {
     return (
@@ -42,6 +53,21 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
             {services.map((service) => (
               <option key={service.slug} value={service.slug}>
                 {service.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block md:col-span-2">
+          <span className="mb-2 block text-[15px] font-bold text-ink">Package</span>
+          <select
+            name="plan"
+            className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+            defaultValue={plans.some((plan) => plan.name === selectedPlan) ? selectedPlan : ""}
+          >
+            <option value="">Custom quote</option>
+            {plans.map((plan) => (
+              <option key={plan.name} value={plan.name}>
+                {plan.name} — ${plan.price} {plan.unit}
               </option>
             ))}
           </select>
