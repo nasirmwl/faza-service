@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { Logo } from "./logo";
+import { Button, Container } from "./ui";
+import { ArrowRight } from "./icons";
+import { pagesMenu, site } from "@/lib/site";
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-navy text-white">
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+        <img
+          src="/assets/shapes/shape-v1.svg"
+          alt=""
+          className="h-full w-full object-cover object-left"
+        />
+      </div>
+
+      <div className="relative -mb-10 pt-6">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-[38px] py-[38px] text-ink md:flex-row md:items-center">
+            <h2 className="max-w-xl text-[30px] font-bold leading-[1.2] md:text-[36px]">
+              Get a special pricing for your new project
+            </h2>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button href="/quote" arrow>
+                Get a quote
+              </Button>
+              <Button href="/about" variant="secondary">
+                More about us
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </div>
+
+      <Container className="relative z-10 pt-28 pb-10">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
+          <div>
+            <p className="mb-4 text-lg font-bold">Menu</p>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-3">
+              {pagesMenu.map((item) => (
+                <Link
+                  key={item.href + item.label}
+                  href={item.href}
+                  className="text-lg font-medium text-white/80 transition-colors hover:text-accent"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="grid gap-10 sm:grid-cols-2">
+            <div>
+              <p className="mb-4 text-lg font-bold">Contact Info</p>
+              <p className="mb-1 text-white/70">Phone</p>
+              <a href={site.phoneHref} className="mb-5 block text-lg font-bold hover:text-accent">
+                {site.phone}
+              </a>
+              <p className="mb-1 text-white/70">Email</p>
+              <a href={`mailto:${site.email}`} className="block text-lg font-bold hover:text-accent">
+                {site.email}
+              </a>
+            </div>
+            <div className="flex items-end">
+              <Logo variant="light" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/60 md:flex-row md:items-center">
+          <p>Copyright © {new Date().getFullYear()} Faza Service | All Rights Reserved</p>
+          <Link href="/contact" className="inline-flex items-center gap-2 font-medium text-white hover:text-accent">
+            Contact us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </Container>
+    </footer>
+  );
+}

@@ -1,0 +1,91 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "./ui";
+import { services } from "@/lib/site";
+
+export function QuoteForm({ compact = false }: { compact?: boolean }) {
+  const [sent, setSent] = useState(false);
+
+  if (sent) {
+    return (
+      <div className="rounded-[24px] border border-line bg-white p-10 text-center">
+        <h3 className="mb-3 text-2xl font-bold">Thank you!</h3>
+        <p>Your request has been received. A Faza Service specialist will contact you shortly.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      className={`rounded-[24px] border border-line bg-white ${compact ? "p-6 md:p-8" : "p-8 md:p-12"}`}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSent(true);
+      }}
+    >
+      <div className="grid gap-5 md:grid-cols-2">
+        <Field label="Full name" name="name" required />
+        <Field label="Email" name="email" type="email" required />
+        <Field label="Phone" name="phone" type="tel" required />
+        <label className="block">
+          <span className="mb-2 block text-[15px] font-bold text-ink">Service</span>
+          <select
+            name="service"
+            className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+            defaultValue=""
+            required
+          >
+            <option value="" disabled>
+              Select a service
+            </option>
+            {services.map((service) => (
+              <option key={service.slug} value={service.slug}>
+                {service.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label className="mt-5 block">
+        <span className="mb-2 block text-[15px] font-bold text-ink">Project details</span>
+        <textarea
+          name="message"
+          rows={5}
+          required
+          className="w-full rounded-xl border border-line bg-paper px-5 py-4 text-ink outline-none transition focus:border-blue"
+          placeholder="Tell us what needs to be done"
+        />
+      </label>
+      <div className="mt-7">
+        <Button type="submit" arrow>
+          Get a quote
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-[15px] font-bold text-ink">{label}</span>
+      <input
+        name={name}
+        type={type}
+        required={required}
+        className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+      />
+    </label>
+  );
+}
