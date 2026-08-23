@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { Button, Container } from "./ui";
 import { ArrowRight } from "./icons";
-import { pagesMenu, site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -38,9 +38,9 @@ export function Footer() {
           <div>
             <p className="mb-4 text-lg font-bold">Menu</p>
             <div className="grid grid-cols-2 gap-x-8 gap-y-3">
-              {pagesMenu.map((item) => (
+              {nav.map((item) => (
                 <Link
-                  key={item.href + item.label}
+                  key={item.href}
                   href={item.href}
                   className="text-lg font-medium text-white/80 transition-colors hover:text-accent"
                 >

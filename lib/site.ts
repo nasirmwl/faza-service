@@ -23,15 +23,6 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
-export const pagesMenu = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About us" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
-  { href: "/blog", label: "Blog" },
-  { href: "/quote", label: "Get a quote" },
-];
-
 export const services = [
   {
     slug: "general-repairs",

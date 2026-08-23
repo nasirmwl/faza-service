@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Logo } from "./logo";
 import { Button, Container } from "./ui";
 import {
-  ChevronDown,
   CloseIcon,
   EnvelopeIcon,
   FacebookIcon,
@@ -16,12 +15,11 @@ import {
   TwitterIcon,
   YoutubeIcon,
 } from "./icons";
-import { nav, pagesMenu, site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [pagesOpen, setPagesOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-white">
@@ -63,7 +61,7 @@ export function Header() {
         <div className="flex items-center justify-between py-7">
           <Logo />
           <nav className="hidden items-center gap-9 lg:flex">
-            {nav.slice(0, 3).map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -74,34 +72,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <div
-              className="relative"
-              onMouseEnter={() => setPagesOpen(true)}
-              onMouseLeave={() => setPagesOpen(false)}
-            >
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 text-lg font-medium text-ink transition-colors hover:text-accent"
-              >
-                Pages
-                <ChevronDown className="h-4 w-4" />
-              </button>
-              {pagesOpen ? (
-                <div className="absolute left-1/2 top-full z-20 w-52 -translate-x-1/2 pt-3">
-                  <div className="rounded-2xl border border-line bg-white p-3 shadow-[0_10px_28px_rgba(22,28,36,0.08)]">
-                    {pagesMenu.map((item) => (
-                      <Link
-                        key={item.href + item.label}
-                        href={item.href}
-                        className="block rounded-xl px-4 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-paper hover:text-accent"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-            </div>
           </nav>
           <div className="hidden lg:block">
             <Button href="/quote" size="sm" arrow>
