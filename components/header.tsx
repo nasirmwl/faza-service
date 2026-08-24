@@ -58,7 +58,7 @@ export function Header() {
       </div>
 
       <Container>
-        <div className="flex items-center justify-between py-7">
+        <div className="flex items-center justify-between py-4">
           <Logo />
           <nav className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => (
