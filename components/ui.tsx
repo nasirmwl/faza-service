@@ -54,6 +54,7 @@ export function Button({
   arrow = false,
   className = "",
   type,
+  disabled,
 }: {
   href?: string;
   children: React.ReactNode;
@@ -62,8 +63,9 @@ export function Button({
   arrow?: boolean;
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
 }) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-xl font-bold leading-none transition-all duration-300 ${buttonStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-xl font-bold leading-none transition-all duration-300 disabled:pointer-events-none disabled:opacity-60 ${buttonStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   const content = (
     <>
@@ -81,7 +83,7 @@ export function Button({
   }
 
   return (
-    <button type={type ?? "button"} className={cls}>
+    <button type={type ?? "button"} className={cls} disabled={disabled}>
       {content}
     </button>
   );

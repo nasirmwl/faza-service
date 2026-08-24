@@ -4,8 +4,9 @@ export const site = {
   email: "hello@fazaservice.com",
   phone: "(123) 456 - 789",
   phoneHref: "tel:123456789",
-  address: "644 St Fernando, Brooklyn, NY 11201",
-  location: "6 MetroTech Center, Brooklyn, NY 11201",
+  address: "318 W Main Street, Charlottesville, VA 22902",
+  location: "318 W Main Street, Charlottesville, VA 22902",
+  quoteEmail: "nasirmovlamov@gmail.com",
   years: 20,
   socials: {
     facebook: "https://www.facebook.com/",
@@ -169,21 +170,21 @@ export const testimonials = [
     quote:
       "I hired Faza Service to fix my faucet and I was impressed with their professionalism and speed. Excellent job!",
     name: "Christopher Doe",
-    city: "New York",
+    city: "Charlottesville",
     avatar: "/assets/avatars/christopher.png",
   },
   {
     quote:
       "Thanks to the handyman, my bathroom now looks amazing. The result exceeded my expectations.",
     name: "Sophie Moore",
-    city: "New York",
+    city: "Charlottesville",
     avatar: "/assets/avatars/sophie.png",
   },
   {
     quote:
       "The handyman I hired to repair my fence was efficient and friendly. My fence looks brand new.",
     name: "Emily Thompson",
-    city: "New York",
+    city: "Charlottesville",
     avatar: "/assets/avatars/emily.png",
   },
 ];

@@ -10,6 +10,7 @@ import {
 } from "@/components/icons";
 import { plans, posts, services, site } from "@/lib/site";
 import { Testimonials } from "@/components/testimonials";
+import { QuoteForm } from "@/components/quote-form";
 
 export function Hero() {
   return (
@@ -461,6 +462,29 @@ export function BlogSection() {
               </Link>
             ))}
           </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function QuoteSection() {
+  return (
+    <section id="quote" className="bg-paper py-20 lg:py-[120px]">
+      <Container>
+        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="mb-4 text-lg font-bold text-navy">Get a quote</p>
+            <h2 className="mb-5 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
+              Tell us about your project
+            </h2>
+            <p className="mb-8">
+              Send the form and we’ll email you back with a clear estimate. Most
+              quotes go out the same business day.
+            </p>
+            <p className="text-[15px] text-muted">{site.location}</p>
+          </div>
+          <QuoteForm />
         </div>
       </Container>
     </section>

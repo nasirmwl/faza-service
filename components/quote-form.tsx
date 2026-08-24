@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { Button } from "./ui";
 import { plans, services } from "@/lib/site";
 
@@ -15,14 +15,49 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
 function QuoteFormFields({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const searchParams = useSearchParams();
   const selectedPlan = searchParams.get("plan") ?? "";
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setSending(true);
+
+    const form = new FormData(event.currentTarget);
+    const payload = {
+      name: String(form.get("name") ?? ""),
+      email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+      service: String(form.get("service") ?? ""),
+      plan: String(form.get("plan") ?? ""),
+      message: String(form.get("message") ?? ""),
+    };
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || "Could not send your request.");
+      }
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your request.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   if (sent) {
     return (
       <div className="rounded-[24px] border border-line bg-white p-10 text-center">
         <h3 className="mb-3 text-2xl font-bold">Thank you!</h3>
-        <p>Your request has been received. A Faza Service specialist will contact you shortly.</p>
+        <p>Your request has been emailed. A Faza Service specialist will contact you shortly.</p>
       </div>
     );
   }
@@ -30,10 +65,7 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
   return (
     <form
       className={`rounded-[24px] border border-line bg-white ${compact ? "p-6 md:p-8" : "p-8 md:p-12"}`}
-      onSubmit={(event) => {
-        event.preventDefault();
-        setSent(true);
-      }}
+      onSubmit={onSubmit}
     >
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Full name" name="name" required />
@@ -83,9 +115,10 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
           placeholder="Tell us what needs to be done"
         />
       </label>
+      {error ? <p className="mt-4 text-[15px] font-medium text-red-600">{error}</p> : null}
       <div className="mt-7">
-        <Button type="submit" arrow>
-          Get a quote
+        <Button type="submit" arrow disabled={sending}>
+          {sending ? "Sending..." : "Get a quote"}
         </Button>
       </div>
     </form>
