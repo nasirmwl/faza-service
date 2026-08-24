@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { Button } from "./ui";
-import { plans, services } from "@/lib/site";
+import { plans, services, site } from "@/lib/site";
 
 export function QuoteForm({ compact = false }: { compact?: boolean }) {
   return (
@@ -25,25 +25,34 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
     setError("");
     setSending(true);
 
-    const form = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const payload = {
-      name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
-      phone: String(form.get("phone") ?? ""),
-      service: String(form.get("service") ?? ""),
-      plan: String(form.get("plan") ?? ""),
-      message: String(form.get("message") ?? ""),
+      _subject: `Faza Service quote request from ${String(data.get("name") ?? "")}`,
+      _template: "table",
+      _captcha: "false",
+      _replyto: String(data.get("email") ?? ""),
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      phone: String(data.get("phone") ?? ""),
+      service: String(data.get("service") ?? ""),
+      plan: String(data.get("plan") ?? "") || "Custom quote",
+      message: String(data.get("message") ?? ""),
     };
 
     try {
-      const response = await fetch("/api/quote", {
+      const response = await fetch(`https://formsubmit.co/ajax/${site.quoteEmail}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(payload),
       });
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not send your request.");
+      const result = (await response.json()) as { success?: string | boolean; message?: string };
+      const ok = result.success === true || result.success === "true";
+      if (!ok) {
+        throw new Error(result.message || "Could not send your request.");
       }
       setSent(true);
     } catch (err) {
@@ -56,8 +65,13 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
   if (sent) {
     return (
       <div className="rounded-[24px] border border-line bg-white p-10 text-center">
-        <h3 className="mb-3 text-2xl font-bold">Thank you!</h3>
-        <p>Your request has been emailed. A Faza Service specialist will contact you shortly.</p>
+        <h3 className="mb-3 text-2xl font-bold">Request sent</h3>
+        <p>
+          If this is the first quote from this site, check{" "}
+          <strong>{site.quoteEmail}</strong> (and spam) for a FormSubmit
+          confirmation email and click the link once. After that, every quote
+          lands in your inbox.
+        </p>
       </div>
     );
   }
