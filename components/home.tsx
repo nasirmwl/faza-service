@@ -50,7 +50,7 @@ export function Hero() {
               alt="Faza Service technician ready for home repairs"
               fill
               priority
-              className="object-contain object-bottom"
+              className="object-cover object-top"
               sizes="(max-width: 1024px) 100vw, 52vw"
             />
           </div>

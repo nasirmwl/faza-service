@@ -40,7 +40,7 @@ export default function AboutPage() {
                   src="/assets/images/hero-worker.png"
                   alt="Faza Service technician"
                   fill
-                  className="object-contain object-bottom"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
