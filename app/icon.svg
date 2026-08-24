@@ -1,15 +1,15 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#111111"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#111111"/>
   <defs>
-    <linearGradient id="faza-app-icon" x1="6" y1="4" x2="26" y2="16" gradientUnits="userSpaceOnUse">
+    <linearGradient id="g" x1="96" y1="64" x2="400" y2="280" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFB020"/>
       <stop offset="0.5" stop-color="#FF6A12"/>
       <stop offset="1" stop-color="#E23A10"/>
     </linearGradient>
   </defs>
-  <g stroke="url(#faza-app-icon)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9 25 V8 H20 L26 14.5"/>
-    <path d="M9 16 H18"/>
-    <path d="M23 8 V5 H26.5 V10"/>
+  <g fill="none" stroke="url(#g)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 400 V128 H318 L398 232"/>
+    <path d="M150 256 H290"/>
+    <path d="M356 128 V72 H412 V168"/>
   </g>
 </svg>

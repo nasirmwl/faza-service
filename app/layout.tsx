@@ -12,8 +12,14 @@ export const metadata: Metadata = {
   description:
     "Faza Service offers affordable home repair, plumbing, electrical, painting, carpentry, and furniture assembly.",
   icons: {
-    icon: "/assets/logo/favicon.svg",
-    apple: "/assets/logo/webclip.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/assets/logo/favicon.svg", type: "image/svg+xml" },
+      { url: "/assets/logo/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/logo/favicon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/assets/logo/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
   },
 };
 
