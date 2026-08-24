@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/assets/logo/favicon.svg", type: "image/svg+xml" },
       { url: "/assets/logo/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/assets/logo/favicon-192.png", sizes: "192x192", type: "image/png" },
     ],
