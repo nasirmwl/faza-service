@@ -65,13 +65,8 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
   if (sent) {
     return (
       <div className="rounded-[24px] border border-line bg-white p-10 text-center">
-        <h3 className="mb-3 text-2xl font-bold">Request sent</h3>
-        <p>
-          If this is the first quote from this site, check{" "}
-          <strong>{site.quoteEmail}</strong> (and spam) for a FormSubmit
-          confirmation email and click the link once. After that, every quote
-          lands in your inbox.
-        </p>
+        <h3 className="mb-3 text-2xl font-bold">Thank you!</h3>
+        <p>Your request has been received. A Faza Service specialist will contact you shortly.</p>
       </div>
     );
   }
