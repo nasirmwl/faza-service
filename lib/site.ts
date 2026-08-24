@@ -1,12 +1,12 @@
 export const site = {
   name: "Faza Service",
   tagline: "Affordable home repair services",
-  email: "hello@fazaservice.com",
+  email: "Movlamovfuad@gmail.com",
   phone: "(123) 456 - 789",
   phoneHref: "tel:123456789",
   address: "318 W Main Street, Charlottesville, VA 22902",
   location: "318 W Main Street, Charlottesville, VA 22902",
-  quoteEmail: "nasirmovlamov@gmail.com",
+  quoteEmail: "Movlamovfuad@gmail.com",
   years: 20,
   socials: {
     facebook: "https://www.facebook.com/",
