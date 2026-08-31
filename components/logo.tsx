@@ -11,7 +11,7 @@ export function Logo({
   className?: string;
 }) {
   const src = variant === "light" ? "/assets/logo/logo-light.png" : "/assets/logo/logo-dark.png";
-  const height = variant === "light" ? 72 : 44;
+  const height = variant === "light" ? 72 : 52;
   const width = Math.round(height * (871 / 537));
 
   return (

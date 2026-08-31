@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Logo } from "./logo";
 import { Button, Container } from "./ui";
 import { ArrowRight } from "./icons";
 import { nav, site } from "@/lib/site";
@@ -18,17 +17,17 @@ export function Footer() {
       <div className="relative -mb-10 pt-6">
         <Container>
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-[38px] py-[38px] text-ink md:flex-row md:items-center">
-            <h2 className="max-w-xl text-[30px] font-bold leading-[1.2] md:text-[36px]">
-              Get a special pricing for your new project
-            </h2>
-            <div className="flex flex-wrap items-center gap-4">
-              <Button href="/quote" arrow>
-                Get a quote
-              </Button>
-              <Button href="/about" variant="secondary">
-                More about us
-              </Button>
+            <div className="max-w-xl">
+              <h2 className="text-[30px] font-bold leading-[1.2] md:text-[36px]">
+                Need a Plumber?
+              </h2>
+              <p className="mt-3 text-lg leading-[1.5] text-ink/80">
+                Get reliable plumbing service for your home today.
+              </p>
             </div>
+            <Button href="/quote" arrow>
+              Get a Quote
+            </Button>
           </div>
         </Container>
       </div>
@@ -49,21 +48,18 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <p className="mb-4 text-lg font-bold">Contact Info</p>
-              <p className="mb-1 text-white/70">Phone</p>
-              <a href={site.phoneHref} className="mb-5 block text-lg font-bold hover:text-accent">
-                {site.phone}
-              </a>
-              <p className="mb-1 text-white/70">Email</p>
-              <a href={`mailto:${site.email}`} className="block text-lg font-bold hover:text-accent">
-                {site.email}
-              </a>
-            </div>
-            <div className="flex items-end">
-              <Logo variant="light" />
-            </div>
+          <div>
+            <p className="mb-4 text-lg font-bold">Contact Info</p>
+            <p className="mb-1 text-white/70">Email</p>
+            <a href={`mailto:${site.email}`} className="mb-5 block text-lg font-bold hover:text-accent">
+              {site.email}
+            </a>
+            <p className="mb-1 text-white/70">Phone</p>
+            <a href={site.phoneHref} className="mb-5 block text-lg font-bold hover:text-accent">
+              {site.phone}
+            </a>
+            <p className="mb-1 text-white/70">Our location</p>
+            <p className="text-lg font-bold">{site.location}</p>
           </div>
         </div>
 

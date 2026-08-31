@@ -1,6 +1,5 @@
 import {
   AboutSection,
-  BlogSection,
   BudgetCta,
   Hero,
   PricingSection,
@@ -21,7 +20,6 @@ export default function Home() {
       <BudgetCta />
       <QuoteSection />
       <TestimonialsSection />
-      <BlogSection />
     </>
   );
 }

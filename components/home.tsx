@@ -8,7 +8,7 @@ import {
   PhoneIcon,
   PinIcon,
 } from "@/components/icons";
-import { plans, posts, services, site } from "@/lib/site";
+import { plans, services, site } from "@/lib/site";
 import { Testimonials } from "@/components/testimonials";
 import { QuoteForm } from "@/components/quote-form";
 
@@ -27,12 +27,14 @@ export function Hero() {
           <Container className="relative z-10 py-16 lg:py-[120px] lg:pr-8">
             <div className="max-w-[590px]">
               <h1 className="mb-[18px] text-[44px] font-extrabold leading-[1.07] text-ink md:text-[64px] lg:text-[72px]">
-                Affordable home repair services
+                Reliable Plumbing Services
               </h1>
-              <p className="mb-10 max-w-[520px] text-lg leading-[1.67] text-muted">
-                Faza Service keeps your home in shape — repairs, painting,
-                plumbing, electrical, carpentry, and assembly. Reliable people,
-                fair pricing, and work that lasts.
+              <p className="mb-4 max-w-[520px] text-lg leading-[1.67] text-muted">
+                Quality plumbing. Fair prices. Local service you can trust.
+              </p>
+              <p className="mb-10 max-w-[520px] text-base font-semibold leading-[1.5] text-ink">
+                40% OFF Your First Service Call — Up to $100 off. New customers
+                only.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Button href="/quote" arrow>
@@ -109,7 +111,7 @@ export function AboutSection() {
           <div className="overflow-hidden rounded-[24px]">
             <Image
               src="/assets/images/about-20-years.jpg"
-              alt="We've been working in the industry for 20 years"
+              alt="Faza Service plumbing team"
               width={1180}
               height={900}
               className="h-full w-full object-cover"
@@ -118,17 +120,15 @@ export function AboutSection() {
           <div>
             <p className="mb-4 text-lg font-bold text-navy">About</p>
             <h2 className="mb-6 max-w-[540px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              We’ve been working in the industry for 20 years
+              Plumbing You Can Count On
             </h2>
             <p className="mb-5">
-              Faza Service started as a small local crew and grew into a trusted
-              home-repair team. We show up on time, explain the work, and leave
-              every job cleaner than we found it.
+              At Faza Service, we believe good plumbing service starts with
+              honesty, quality work, and respect for your home.
             </p>
             <p className="mb-10">
-              Licensed technicians, honest quotes, and a 20-year reputation for
-              getting the details right — from a single faucet to a full room
-              refresh.
+              We provide dependable residential plumbing services with clear
+              communication, fair pricing, and attention to detail.
             </p>
             <Button href="/about" arrow>
               About us
@@ -146,20 +146,17 @@ export function WhyUsSection() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="mb-4 text-lg font-bold text-navy">Why us?</p>
-            <h2 className="mb-10 max-w-[540px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              We’re a professional team offering the best services
-            </h2>
+            <p className="mb-10 text-lg font-bold text-navy">Why us?</p>
             <div className="mb-10 space-y-8">
               <div className="flex gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
                   <img src="/assets/icons/fast-reliable.svg" alt="" className="h-7 w-7" />
                 </div>
                 <div>
-                  <h3 className="mb-2 text-2xl font-bold">Fast and reliable</h3>
+                  <h3 className="mb-2 text-2xl font-bold">Reliable & On Time</h3>
                   <p>
-                    Same-week scheduling for most jobs, clear arrival windows,
-                    and updates so you are never left guessing.
+                    Clear communication, flexible scheduling, and dependable
+                    service.
                   </p>
                 </div>
               </div>
@@ -168,10 +165,18 @@ export function WhyUsSection() {
                   <img src="/assets/icons/trained-team.svg" alt="" className="h-7 w-7" />
                 </div>
                 <div>
-                  <h3 className="mb-2 text-2xl font-bold">Skill & trained team</h3>
+                  <h3 className="mb-2 text-2xl font-bold">Honest & Fair</h3>
+                  <p>Upfront pricing with no unnecessary surprises.</p>
+                </div>
+              </div>
+              <div className="flex gap-5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
+                  <img src="/assets/icons/plumbing.svg" alt="" className="h-7 w-7" />
+                </div>
+                <div>
+                  <h3 className="mb-2 text-2xl font-bold">Quality Work</h3>
                   <p>
-                    Electricians, plumbers, painters, and carpenters who treat
-                    your home like their own.
+                    We take pride in every job and treat your home with care.
                   </p>
                 </div>
               </div>
@@ -201,13 +206,13 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
       <Container>
         {hideIntro ? null : (
         <div className="mx-auto mb-16 max-w-[640px] text-center">
-          <p className="mb-4 text-lg font-bold text-navy">Our services</p>
+          <p className="mb-4 text-lg font-bold text-navy">Our Services</p>
           <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-            Explore our wide range of services
+            Plumbing Services
           </h2>
           <p>
-            Plumbing, electrical, painting, carpentry, and everyday repairs —
-            booked from one place, delivered by one team.
+            Reliable plumbing solutions for your home, from small repairs to
+            essential replacements.
           </p>
         </div>
         )}
@@ -261,11 +266,11 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
           <div className="mx-auto mb-16 max-w-[640px] text-center">
             <p className="mb-4 text-lg font-bold text-navy">Pricing</p>
             <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              Simple packages for every project
+              Clear pricing for common plumbing services
             </h2>
             <p>
-              Transparent visit rates. Materials are quoted separately so you
-              only pay for the work you need.
+              Straightforward rates for diagnosis, maintenance, and drain
+              cleaning. Additional repairs are quoted before work begins.
             </p>
           </div>
         )}
@@ -275,12 +280,12 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
               key={plan.name}
               className={`flex h-full flex-col rounded-[24px] p-8 md:p-10 ${
                 plan.featured
-                  ? "bg-accent text-ink shadow-[0_16px_40px_rgba(255,206,81,0.28)] lg:-translate-y-4"
+                  ? "bg-accent text-navy shadow-[0_16px_40px_rgba(255,206,81,0.28)] lg:-translate-y-4"
                   : "border border-line bg-white"
               }`}
             >
               {plan.featured ? (
-                <span className="mb-5 inline-flex w-fit rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white">
+                <span className="mb-5 inline-flex w-fit rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white">
                   Most popular
                 </span>
               ) : (
@@ -289,28 +294,34 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
                 </span>
               )}
               <h3 className="mb-2 text-[26px] font-extrabold">{plan.name}</h3>
-              <p className={plan.featured ? "mb-7 text-ink/75" : "mb-7"}>{plan.description}</p>
+              <p className={plan.featured ? "mb-7 text-navy/75" : "mb-7"}>{plan.description}</p>
               <div className="mb-8 flex items-end gap-1">
                 <span className="text-[18px] font-bold">$</span>
                 <span className="text-[56px] font-extrabold leading-none">{plan.price}</span>
-                <span className={`mb-2 ml-1 text-base font-medium ${plan.featured ? "text-ink/70" : "text-muted"}`}>
-                  {plan.unit}
-                </span>
+                {plan.unit ? (
+                  <span className={`mb-2 ml-1 text-base font-medium ${plan.featured ? "text-navy/70" : "text-muted"}`}>
+                    {plan.unit}
+                  </span>
+                ) : null}
               </div>
+              {plan.features.length > 0 ? (
               <ul className="mb-10 flex flex-1 flex-col gap-3.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
                     <span
                       className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                        plan.featured ? "bg-ink text-accent" : "bg-ice text-navy"
+                        plan.featured ? "bg-navy text-accent" : "bg-ice text-navy"
                       }`}
                     >
                       <CheckIcon className="h-3.5 w-3.5" />
                     </span>
-                    <span className={plan.featured ? "font-medium text-ink" : ""}>{feature}</span>
+                    <span className={plan.featured ? "font-medium text-navy" : ""}>{feature}</span>
                   </li>
                 ))}
               </ul>
+              ) : (
+                <div className="mb-10 flex-1" />
+              )}
               <Button
                 href={`/quote?plan=${encodeURIComponent(plan.name)}`}
                 variant={plan.featured ? "black" : "primary"}
@@ -323,7 +334,7 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
           ))}
         </div>
         <p className="mt-10 text-center text-[15px] text-muted">
-          Hourly rate from $85. Custom jobs and emergency visits are quoted on request.
+          Parts and additional repairs are quoted separately before work begins.
         </p>
       </Container>
     </section>
@@ -395,79 +406,6 @@ export function TestimonialsSection() {
   );
 }
 
-export function BlogSection() {
-  const [featured, ...rest] = posts;
-
-  return (
-    <section className="pb-20 lg:pb-[140px]">
-      <Container>
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="max-w-[520px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-            Read our latest articles & news
-          </h2>
-          <Button href="/blog" variant="secondary" size="sm">
-            Browse all articles
-          </Button>
-        </div>
-        <div className="grid gap-7 lg:grid-cols-[1.15fr_1fr]">
-          <Link
-            href={`/blog/${featured.slug}`}
-            className="group overflow-hidden rounded-[24px] border border-line bg-white"
-          >
-            <div className="relative h-[320px] overflow-hidden md:h-[380px]">
-              <Image
-                src={featured.image}
-                alt={featured.title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 55vw"
-              />
-            </div>
-            <div className="p-8 md:p-10">
-              <h3 className="mb-4 text-[26px] font-bold leading-snug md:text-[30px]">
-                {featured.title}
-              </h3>
-              <p className="mb-6">{featured.excerpt}</p>
-              <div className="flex items-center gap-3 text-[15px] font-medium text-soft">
-                <span className="font-bold text-navy">{featured.category}</span>
-                <span>{featured.date}</span>
-              </div>
-            </div>
-          </Link>
-          <div className="flex flex-col gap-7">
-            {rest.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group grid overflow-hidden rounded-[24px] border border-line bg-white sm:grid-cols-[180px_1fr]"
-              >
-                <div className="relative h-[180px] sm:h-full">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="180px"
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-6">
-                  <div className="mb-3 flex items-center gap-3 text-[14px] font-medium text-soft">
-                    <span className="font-bold text-navy">{post.category}</span>
-                    <span>{post.date}</span>
-                  </div>
-                  <h3 className="text-xl font-bold leading-snug group-hover:text-navy">
-                    {post.title}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
 export function QuoteSection() {
   return (
     <section id="quote" className="bg-paper py-20 lg:py-[120px]">
@@ -476,11 +414,11 @@ export function QuoteSection() {
           <div>
             <p className="mb-4 text-lg font-bold text-navy">Get a quote</p>
             <h2 className="mb-5 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              Tell us about your project
+              Get Your Plumbing Quote
             </h2>
             <p className="mb-8">
-              Send the form and we’ll email you back with a clear estimate. Most
-              quotes go out the same business day.
+              Tell us what plumbing service you need, and we&apos;ll provide you
+              with a clear estimate for the job.
             </p>
             <p className="text-[15px] text-muted">{site.location}</p>
           </div>
@@ -495,10 +433,12 @@ export function PageHero({
   eyebrow,
   title,
   description,
+  tagline,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  tagline?: string;
 }) {
   return (
     <section className="px-6 pt-6">
@@ -511,6 +451,11 @@ export function PageHero({
         </h1>
         {description ? (
           <p className="mx-auto mt-5 max-w-[560px]">{description}</p>
+        ) : null}
+        {tagline ? (
+          <p className="mx-auto mt-4 max-w-[560px] text-lg font-semibold text-ink">
+            {tagline}
+          </p>
         ) : null}
       </div>
     </section>

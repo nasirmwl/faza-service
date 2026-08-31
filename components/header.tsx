@@ -8,12 +8,8 @@ import { Button, Container } from "./ui";
 import {
   CloseIcon,
   EnvelopeIcon,
-  FacebookIcon,
-  InstagramIcon,
   MenuIcon,
   PinIcon,
-  TwitterIcon,
-  YoutubeIcon,
 } from "./icons";
 import { nav, site } from "@/lib/site";
 
@@ -38,20 +34,6 @@ export function Header() {
                 <PinIcon className="h-4 w-4 text-accent" />
                 {site.address}
               </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Social href={site.socials.facebook}>
-                <FacebookIcon className="h-5 w-5" />
-              </Social>
-              <Social href={site.socials.instagram}>
-                <InstagramIcon className="h-5 w-5" />
-              </Social>
-              <Social href={site.socials.twitter}>
-                <TwitterIcon className="h-5 w-5" />
-              </Social>
-              <Social href={site.socials.youtube}>
-                <YoutubeIcon className="h-5 w-5" />
-              </Social>
             </div>
           </div>
         </Container>
@@ -106,18 +88,5 @@ export function Header() {
         </div>
       ) : null}
     </header>
-  );
-}
-
-function Social({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-accent"
-    >
-      {children}
-    </a>
   );
 }

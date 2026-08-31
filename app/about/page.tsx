@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { AboutSection, PageHero, WhyUsSection } from "@/components/home";
 import { Button, Container } from "@/components/ui";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: `Faza Service has been delivering professional home repairs for ${site.years} years.`,
+  description:
+    "Faza Service provides reliable plumbing with honest pricing and attention to every detail.",
 };
 
 export default function AboutPage() {
@@ -14,8 +14,9 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="A professional team you can trust with your home"
-        description="Twenty years of repairs, renovations, and happy homeowners — that’s the Faza Service story."
+        title="Local Service. Personal Care."
+        description="Faza Service is here to provide reliable plumbing service with honest pricing and attention to every detail."
+        tagline="Your home deserves quality work."
       />
       <AboutSection />
       <WhyUsSection />
