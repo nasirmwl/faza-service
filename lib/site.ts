@@ -1,12 +1,12 @@
 export const site = {
   name: "Faza Service",
   tagline: "Reliable Plumbing Services",
-  email: "Fazaplumbing@gmail.com",
+  email: "fazaplumbing@gmail.com",
   phone: "(571) 309-2341",
   phoneHref: "tel:5713092341",
   address: "4554 Superior Sq, Fairfax, VA 22032",
   location: "4554 Superior Sq, Fairfax, VA 22032",
-  quoteEmail: "Fazaplumbing@gmail.com",
+  quoteEmail: "fazaplumbing@gmail.com",
   years: 20,
 };
 
