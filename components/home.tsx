@@ -352,7 +352,7 @@ export function BudgetCta() {
         />
         <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div className="max-w-[550px]">
-            <h2 className="mb-8 text-[36px] font-extrabold leading-[1.2] text-white md:text-[48px]">
+            <h2 className="mb-8 text-[36px] font-extrabold leading-[1.2] !text-white md:text-[48px]">
               Get a budget today for your new project!
             </h2>
             <Button href="/quote" arrow>
