@@ -79,3 +79,138 @@ select {
   background: #ffce51;
   color: #161c24;
 }
+
+@keyframes loader-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes loader-handle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    transform-origin: 153px 70px;
+  }
+  35% {
+    transform: rotate(-16deg);
+    transform-origin: 153px 70px;
+  }
+  65% {
+    transform: rotate(10deg);
+    transform-origin: 153px 70px;
+  }
+}
+
+@keyframes loader-pipe-fill {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  100% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+@keyframes loader-stream {
+  0%,
+  100% {
+    opacity: 0.35;
+    stroke-dasharray: 4 8;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    opacity: 1;
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes loader-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+
+@keyframes loader-ripple {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes loader-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.loader-glow {
+  animation: loader-glow 2.4s ease-in-out infinite;
+}
+
+.loader-handle {
+  animation: loader-handle 1.8s ease-in-out infinite;
+}
+
+.loader-pipe-fill {
+  animation: loader-pipe-fill 1.6s ease-out infinite alternate;
+}
+
+.loader-stream {
+  animation: loader-stream 0.9s linear infinite;
+}
+
+.loader-drop {
+  animation: loader-drop 1.2s ease-in infinite;
+}
+
+.loader-drop-1 {
+  animation-delay: 0s;
+}
+
+.loader-drop-2 {
+  animation-delay: 0.35s;
+}
+
+.loader-drop-3 {
+  animation-delay: 0.7s;
+}
+
+.loader-ripple {
+  transform-origin: center;
+  animation: loader-ripple 1.2s ease-out infinite;
+}
+
+.loader-ripple-delay {
+  animation-delay: 0.45s;
+}
+
+.loader-progress-bar {
+  width: 45%;
+  animation: loader-progress 1.2s ease-in-out infinite;
+}
