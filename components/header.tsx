@@ -21,17 +21,17 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-white">
       <div className="hidden border-b border-line md:block">
         <Container>
-          <div className="flex items-center justify-between py-5">
-            <div className="flex items-center gap-8 text-[15px] text-muted">
+          <div className="flex items-center justify-between py-2">
+            <div className="flex items-center gap-6 text-[13px] leading-none text-muted md:text-sm">
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
               >
-                <EnvelopeIcon className="h-4 w-4 text-accent" />
+                <EnvelopeIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
                 {site.email}
               </a>
-              <span className="inline-flex items-center gap-2">
-                <PinIcon className="h-4 w-4 text-accent" />
+              <span className="inline-flex items-center gap-1.5">
+                <PinIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
                 {site.address}
               </span>
             </div>

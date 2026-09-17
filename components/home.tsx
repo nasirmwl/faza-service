@@ -22,21 +22,42 @@ export function Hero() {
             className="absolute right-0 bottom-0 h-[92%] w-[62%] object-contain object-right-bottom"
           />
         </div>
+        <div className="hero-bg-glow pointer-events-none absolute inset-0" aria-hidden />
         <div className="relative grid items-end lg:grid-cols-2">
           <Container className="relative z-10 py-16 pl-8 pr-6 md:pl-12 lg:py-[120px] lg:pl-16 lg:pr-8 xl:pl-20">
             <div className="max-w-[590px]">
-              <h1 className="mb-[18px] text-[44px] font-extrabold leading-[1.07] text-ink md:text-[64px] lg:text-[72px]">
+              <div
+                className="hero-load-item mb-5"
+                style={{ ["--hero-delay" as string]: "40ms" }}
+              >
+                <Badge className="!border !border-accent/60 !bg-accent !px-5 !py-3 !text-base !text-navy shadow-[0_8px_24px_rgba(255,206,81,0.4)]">
+                  Limited time — new customers
+                </Badge>
+              </div>
+              <h1
+                className="hero-load-item mb-[18px] text-[44px] font-extrabold leading-[1.07] text-ink md:text-[64px] lg:text-[72px]"
+                style={{ ["--hero-delay" as string]: "120ms" }}
+              >
                 Reliable Plumbing Services
               </h1>
-              <p className="mb-4 max-w-[520px] text-lg leading-[1.67] text-muted">
+              <p
+                className="hero-load-item mb-4 max-w-[520px] text-lg leading-[1.67] text-muted"
+                style={{ ["--hero-delay" as string]: "220ms" }}
+              >
                 Quality plumbing. Fair prices. Local service you can trust.
               </p>
-              <p className="mb-10 max-w-[520px] text-base font-semibold leading-[1.5] text-ink">
-                20% OFF Your First Service Call — Up to $100 off. New customers
+              <p
+                className="hero-load-item hero-promo-line mb-10 max-w-[520px] rounded-2xl border border-accent/50 bg-white/70 px-4 py-3 text-base font-semibold leading-[1.5] text-navy backdrop-blur-sm"
+                style={{ ["--hero-delay" as string]: "320ms" }}
+              >
+                40% OFF Your First Service Call — Up to $100 off. New customers
                 only.
               </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Button href="/quote" arrow>
+              <div
+                className="hero-load-item flex flex-wrap items-center gap-4"
+                style={{ ["--hero-delay" as string]: "420ms" }}
+              >
+                <Button href="/quote" arrow className="hero-primary-cta">
                   Get a quote
                 </Button>
                 <Button href="/about" variant="secondary">
@@ -45,7 +66,10 @@ export function Hero() {
               </div>
             </div>
           </Container>
-          <div className="relative h-[420px] w-full self-stretch lg:h-auto lg:min-h-[640px]">
+          <div
+            className="hero-load-item relative h-[420px] w-full self-stretch lg:h-auto lg:min-h-[640px]"
+            style={{ ["--hero-delay" as string]: "200ms" }}
+          >
             <Image
               src="/assets/images/hero-worker.png"
               alt="Faza Service technician ready for home repairs"

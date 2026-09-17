@@ -12,11 +12,16 @@ export function SiteLoader() {
     const fadeMs = 500;
     const startedAt = Date.now();
 
+    const safetyReady = window.setTimeout(() => {
+      document.documentElement.classList.add("site-ready");
+    }, 3200);
+
     const finish = () => {
       const elapsed = Date.now() - startedAt;
       const delay = Math.max(0, minDisplayMs - elapsed);
 
       window.setTimeout(() => {
+        document.documentElement.classList.add("site-ready");
         setFadeOut(true);
         window.setTimeout(() => setVisible(false), fadeMs);
       }, delay);
@@ -28,7 +33,10 @@ export function SiteLoader() {
       window.addEventListener("load", finish, { once: true });
     }
 
-    return () => window.removeEventListener("load", finish);
+    return () => {
+      window.clearTimeout(safetyReady);
+      window.removeEventListener("load", finish);
+    };
   }, []);
 
   if (!visible) return null;

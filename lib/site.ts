@@ -9,7 +9,7 @@ export const site = {
   quoteEmail: "fazaplumbing@gmail.com",
   contactStripPromo: {
     eyebrow: "New customer offer",
-    title: "20% OFF your first service call",
+    title: "40% OFF your first service call",
     detail: "Up to $100 off · New customers only",
   },
   contactStripHighlights: [
