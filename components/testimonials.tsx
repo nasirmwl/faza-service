@@ -39,7 +39,7 @@ export function Testimonials() {
         <button
           type="button"
           onClick={prev}
-          className="flex h-14 w-14 items-center justify-center rounded-2xl border border-ink text-ink transition hover:bg-ink hover:text-white"
+          className="flex h-14 w-14 items-center justify-center rounded-2xl border border-ink text-ink transition hover:border-navy hover:bg-navy hover:text-white"
           aria-label="Previous testimonial"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -47,7 +47,7 @@ export function Testimonials() {
         <button
           type="button"
           onClick={next}
-          className="flex h-14 w-14 items-center justify-center rounded-2xl border border-ink bg-ink text-white transition hover:opacity-90"
+          className="flex h-14 w-14 items-center justify-center rounded-2xl border border-navy bg-navy text-white transition hover:opacity-90"
           aria-label="Next testimonial"
         >
           <ArrowRight className="h-5 w-5" />

@@ -7,7 +7,17 @@ export const site = {
   address: "4554 Superior Sq, Fairfax, VA 22032",
   location: "4554 Superior Sq, Fairfax, VA 22032",
   quoteEmail: "fazaplumbing@gmail.com",
-  years: 20,
+  contactStripPromo: {
+    eyebrow: "New customer offer",
+    title: "20% OFF your first service call",
+    detail: "Up to $100 off · New customers only",
+  },
+  contactStripHighlights: [
+    "Upfront pricing before we start",
+    "10+ years serving local homeowners",
+    "Drains, leaks, water heaters & more",
+  ],
+  years: 10,
 };
 
 export const nav = [

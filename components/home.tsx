@@ -6,7 +6,6 @@ import {
   EnvelopeIcon,
   HeadsetIcon,
   PhoneIcon,
-  PinIcon,
 } from "@/components/icons";
 import { plans, services, site } from "@/lib/site";
 import { Testimonials } from "@/components/testimonials";
@@ -24,7 +23,7 @@ export function Hero() {
           />
         </div>
         <div className="relative grid items-end lg:grid-cols-2">
-          <Container className="relative z-10 py-16 lg:py-[120px] lg:pr-8">
+          <Container className="relative z-10 py-16 pl-8 pr-6 md:pl-12 lg:py-[120px] lg:pl-16 lg:pr-8 xl:pl-20">
             <div className="max-w-[590px]">
               <h1 className="mb-[18px] text-[44px] font-extrabold leading-[1.07] text-ink md:text-[64px] lg:text-[72px]">
                 Reliable Plumbing Services
@@ -33,7 +32,7 @@ export function Hero() {
                 Quality plumbing. Fair prices. Local service you can trust.
               </p>
               <p className="mb-10 max-w-[520px] text-base font-semibold leading-[1.5] text-ink">
-                40% OFF Your First Service Call — Up to $100 off. New customers
+                20% OFF Your First Service Call — Up to $100 off. New customers
                 only.
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -60,40 +59,90 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10 -mt-6 md:-mt-10">
-        <div className="grid overflow-hidden rounded-[24px] border border-line bg-white lg:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col gap-10 p-8 md:flex-row md:items-start md:gap-12 md:p-12">
-            <div className="flex-1">
-              <div className="mb-5 flex items-center gap-2.5">
-                <HeadsetIcon className="h-7 w-7 text-accent" />
-                <h2 className="text-[22px] font-bold leading-none">Contact us</h2>
+        <div className="grid overflow-hidden rounded-[24px] border border-line bg-white lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch">
+          <div className="flex flex-col justify-start border-b border-line bg-paper/40 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_6px_18px_rgba(26,56,106,0.07)] ring-1 ring-line/80">
+                <HeadsetIcon className="h-6 w-6 text-accent" />
+              </span>
+              <div className="min-w-0">
+                <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
+                  Talk to us
+                </p>
+                <h2 className="text-lg font-bold leading-none text-ink md:text-xl">
+                  Contact us
+                </h2>
               </div>
-              <p className="mb-2">
-                <span className="font-bold text-ink">Email: </span>
-                <a href={`mailto:${site.email}`} className="text-muted hover:text-ink">
-                  {site.email}
-                </a>
-              </p>
-              <p>
-                <span className="font-bold text-ink">Phone: </span>
-                <a href={site.phoneHref} className="text-muted hover:text-ink">
-                  {site.phone}
-                </a>
-              </p>
             </div>
-            <div className="hidden w-px self-stretch bg-line md:block" />
-            <div className="flex-1">
-              <div className="mb-5 flex items-center gap-2.5">
-                <PinIcon className="h-7 w-7 text-accent" />
-                <h2 className="text-[22px] font-bold leading-none">Our location</h2>
-              </div>
-              <p className="mb-0">{site.location}</p>
+            <p className="mb-3 text-[13px] leading-snug text-muted md:mb-4 md:text-sm">
+              Questions about a repair or quote? Call or email — we&apos;re happy to help.
+            </p>
+            <div className="space-y-2">
+              {[
+                {
+                  href: `mailto:${site.email}`,
+                  label: "Email",
+                  value: site.email,
+                  icon: EnvelopeIcon,
+                },
+                {
+                  href: site.phoneHref,
+                  label: "Phone",
+                  value: site.phone,
+                  icon: PhoneIcon,
+                },
+              ].map(({ href, label, value, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="group grid h-[3.75rem] grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-3 rounded-xl border border-line bg-white px-3 transition hover:border-blue/40 hover:shadow-[0_8px_22px_rgba(26,56,106,0.07)]"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ice transition group-hover:bg-navy">
+                    <Icon className="h-4 w-4 text-accent transition group-hover:text-white" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="mb-1 block text-[11px] font-bold uppercase leading-none tracking-wide text-navy">
+                      {label}
+                    </span>
+                    <span className="block truncate text-sm font-semibold leading-tight text-ink group-hover:text-navy">
+                      {value}
+                    </span>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
-          <div className="flex flex-col items-center justify-center bg-accent px-8 py-11 text-center">
-            <h2 className="mb-6 max-w-[400px] text-[32px] font-extrabold leading-[1.26] text-ink md:text-[42px]">
+
+          <div className="flex flex-col justify-start border-b border-line bg-ice p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
+            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
+              {site.contactStripPromo.eyebrow}
+            </p>
+            <p className="mb-2 max-w-[22rem] text-xl font-extrabold leading-tight text-navy md:text-[22px] lg:text-2xl">
+              {site.contactStripPromo.title}
+            </p>
+            <p className="mb-4 text-sm text-muted md:text-[15px]">
+              {site.contactStripPromo.detail}
+            </p>
+            <ul className="space-y-2.5">
+              {site.contactStripHighlights.map((item) => (
+                <li
+                  key={item}
+                  className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 text-sm md:text-[15px]"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-accent">
+                    <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                  </span>
+                  <span className="leading-tight text-ink">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex h-full flex-col items-center justify-center bg-accent p-6 text-center sm:p-8 lg:p-10">
+            <h2 className="mb-5 max-w-[340px] text-[28px] font-extrabold leading-[1.2] text-navy md:mb-6 md:max-w-[380px] md:text-[34px] lg:text-[38px]">
               Contact our expert plumber today!
             </h2>
-            <Button href="/quote" variant="black" arrow>
+            <Button href="/quote" variant="black" arrow size="md">
               Get a quote
             </Button>
           </div>

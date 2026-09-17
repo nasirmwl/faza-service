@@ -34,11 +34,11 @@ type ButtonSize = "md" | "sm";
 
 const buttonStyles: Record<ButtonVariant, string> = {
   primary:
-    "border border-accent bg-accent text-ink shadow-[0_6px_20px_rgba(255,206,81,0.28)] hover:translate-y-[3px] hover:shadow-none",
+    "border border-accent bg-accent text-navy shadow-[0_6px_20px_rgba(255,206,81,0.28)] hover:translate-y-[3px] hover:shadow-none",
   secondary:
-    "border border-ink bg-transparent text-ink hover:translate-y-[3px] hover:bg-ink hover:text-white",
+    "border border-ink bg-transparent text-ink hover:translate-y-[3px] hover:bg-navy hover:border-navy hover:text-white",
   black:
-    "border border-ink bg-ink text-white shadow-[0_6px_20px_rgba(22,28,36,0.16)] hover:translate-y-[3px] hover:shadow-none",
+    "border border-navy bg-navy text-white shadow-[0_6px_20px_rgba(26,56,106,0.22)] hover:translate-y-[3px] hover:shadow-none",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
