@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} | Home repair & handyman`,
+    default: `${site.name} | Home repair & plumber`,
     template: `%s | ${site.name}`,
   },
   description:

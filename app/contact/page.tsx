@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Contact our expert handyman today"
+        title="Contact our expert plumber today"
         description="Call, email, or send a project brief. We’ll get back the same business day."
       />
       <section className="py-20">

@@ -91,7 +91,7 @@ export function Hero() {
           </div>
           <div className="flex flex-col items-center justify-center bg-accent px-8 py-11 text-center">
             <h2 className="mb-6 max-w-[400px] text-[32px] font-extrabold leading-[1.26] text-ink md:text-[42px]">
-              Contact our expert handyman today!
+              Contact our expert plumber today!
             </h2>
             <Button href="/quote" variant="black" arrow>
               Get a quote

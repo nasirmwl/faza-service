@@ -75,8 +75,8 @@ export const services = [
     icon: "/assets/icons/general-repairs.svg",
   },
   {
-    slug: "shut-off-valve-replacement",
-    title: "Shut-Off Valve Replacement",
+    slug: "common-problems-a-plumber-can-fix",
+    title: "What are the common problems that a plumber can fix?",
     excerpt:
       "Replace old or leaking shut-off valves for safer, more reliable plumbing.",
     description:
@@ -85,24 +85,28 @@ export const services = [
     icon: "/assets/icons/plumbing.svg",
   },
   {
-    slug: "sump-pump-services",
-    title: "Sump Pump Services",
-    excerpt:
-      "Sump pump replacement and installation to help protect your home from water damage.",
-    description:
-      "Sump pump replacement and installation to help protect your home from water damage.",
-    image: "/assets/services/plumbing.jpg",
-    icon: "/assets/icons/general-repairs.svg",
+    slug: "essential-tools-every-plumber-should-have",
+    title: "10 essential tools that every plumber should have",
+    excerpt: "The kit we actually bring on site — and the tools worth owning if you like weekend projects.",
+    category: "Tips",
+    date: "September 22, 2023",
+    image: "/assets/blog/essential-tools.jpg",
   },
   {
-    slug: "toilet-plumbing-repairs",
-    title: "Toilet & Plumbing Repairs",
-    excerpt:
-      "Common toilet repairs, leaks, and everyday residential plumbing needs.",
-    description:
-      "Common toilet repairs, leaks, and everyday residential plumbing needs.",
-    image: "/assets/services/general-repairs.jpg",
-    icon: "/assets/icons/plumbing.svg",
+    slug: "storage-ideas-for-small-spaces",
+    title: "Creative ideas for storage in small spaces: plumber solutions",
+    excerpt: "Built-ins, vertical shelving, and clever corners that add space without adding square footage.",
+    category: "Plumber",
+    date: "September 22, 2023",
+    image: "/assets/blog/storage-ideas.jpg",
+  },
+  {
+    slug: "build-your-own-wooden-furniture",
+    title: "Step by step guide to build your own wooden furniture",
+    excerpt: "A practical walkthrough for a simple wood project — plus when it is smarter to call Faza Service.",
+    category: "Insight",
+    date: "September 22, 2023",
+    image: "/assets/blog/wooden-furniture.jpg",
   },
 ];
 
@@ -116,14 +120,14 @@ export const testimonials = [
   },
   {
     quote:
-      "Thanks to the handyman, my bathroom now looks amazing. The result exceeded my expectations.",
+      "Thanks to the plumber, my bathroom now looks amazing. The result exceeded my expectations.",
     name: "Sophie Moore",
     city: "Charlottesville",
     avatar: "/assets/avatars/sophie.png",
   },
   {
     quote:
-      "The handyman I hired to repair my fence was efficient and friendly. My fence looks brand new.",
+      "The plumber I hired to repair my fence was efficient and friendly. My fence looks brand new.",
     name: "Emily Thompson",
     city: "Charlottesville",
     avatar: "/assets/avatars/emily.png",
