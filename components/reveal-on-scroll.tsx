@@ -44,7 +44,7 @@ export function RevealOnScroll({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px 8% 0px" },
     );
 
     observer.observe(node);
@@ -52,7 +52,7 @@ export function RevealOnScroll({
   }, [immediate]);
 
   const style: CSSProperties | undefined =
-    delay > 0 ? { transitionDelay: `${delay}ms` } : undefined;
+    delay > 0 ? { ["--scroll-reveal-delay" as string]: `${delay}ms` } : undefined;
 
   return (
     <div

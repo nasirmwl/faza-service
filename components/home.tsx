@@ -67,7 +67,7 @@ export function Hero() {
             </div>
           </Container>
           <div
-            className="hero-load-item relative h-[420px] w-full self-stretch lg:h-auto lg:min-h-[640px]"
+            className="hero-load-item relative h-[420px] w-full self-stretch px-2 sm:px-4 lg:h-auto lg:min-h-[640px] lg:px-6"
             style={{ ["--hero-delay" as string]: "200ms" }}
           >
             <Image
@@ -75,7 +75,7 @@ export function Hero() {
               alt="Faza Service technician ready for home repairs"
               fill
               priority
-              className="object-cover object-top"
+              className="object-contain object-bottom"
               sizes="(max-width: 1024px) 100vw, 52vw"
             />
           </div>
@@ -183,10 +183,11 @@ export function AboutSection() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="overflow-hidden rounded-[24px]">
             <Image
-              src="/assets/images/about-20-years.jpg"
-              alt="Faza Service plumbing team"
+              src="/assets/images/about-faza-faucet.jpg"
+              alt="Faza Service plumber installing a bathroom faucet"
               width={1180}
               height={900}
+              unoptimized
               className="h-full w-full object-cover"
             />
           </div>
@@ -264,6 +265,7 @@ export function WhyUsSection() {
               alt="Professional Faza Service team"
               width={1180}
               height={900}
+              unoptimized
               className="h-full w-full object-cover"
             />
           </div>
@@ -275,7 +277,7 @@ export function WhyUsSection() {
 
 export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) {
   return (
-    <section className="rounded-t-[24px] bg-paper py-20 lg:py-[120px]">
+    <section className="rounded-t-[24px] bg-paper pt-20 pb-12 lg:pt-[120px] lg:pb-14">
       <Container>
         {hideIntro ? null : (
         <div className="mx-auto mb-16 max-w-[640px] text-center">
@@ -331,9 +333,35 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
   );
 }
 
+const trustBarStats = [
+  { value: `${site.years}+`, label: "Years serving local homeowners" },
+  { value: "40%", label: "Off your first service call" },
+  { value: "3", label: "Specialty plumbing services" },
+  { value: "Clear", label: "Upfront pricing before we start" },
+] as const;
+
+export function HomeTrustBar() {
+  return (
+    <section className="border-y border-line bg-white py-10 lg:py-12">
+      <Container>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {trustBarStats.map((item) => (
+            <div key={item.label} className="text-center lg:text-left">
+              <p className="mb-1 text-[32px] font-extrabold leading-none text-navy md:text-[36px]">
+                {item.value}
+              </p>
+              <p className="text-sm leading-snug text-muted md:text-[15px]">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
   return (
-    <section id="pricing" className="bg-paper py-20 lg:py-[120px]">
+    <section id="pricing" className="bg-paper pt-12 pb-20 lg:pt-14 lg:pb-[120px]">
       <Container>
         {hideIntro ? null : (
           <div className="mx-auto mb-16 max-w-[640px] text-center">
@@ -484,16 +512,75 @@ export function QuoteSection() {
     <section id="quote" className="bg-paper py-20 lg:py-[120px]">
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="mb-4 text-lg font-bold text-navy">Get a quote</p>
-            <h2 className="mb-5 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              Get Your Plumbing Quote
-            </h2>
-            <p className="mb-8">
-              Tell us what plumbing service you need, and we&apos;ll provide you
-              with a clear estimate for the job.
+          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:gap-7">
+            <div>
+              <p className="mb-4 text-lg font-bold text-navy">Get a quote</p>
+              <h2 className="mb-5 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
+                Get Your Plumbing Quote
+              </h2>
+              <p className="mb-0">
+                Tell us what plumbing service you need, and we&apos;ll provide you
+                with a clear estimate for the job.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-accent/40 bg-white p-5 shadow-[0_8px_28px_rgba(26,56,106,0.06)] md:p-6">
+              <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
+                {site.contactStripPromo.eyebrow}
+              </p>
+              <p className="mb-1 text-lg font-extrabold leading-tight text-navy md:text-xl">
+                {site.contactStripPromo.title}
+              </p>
+              <p className="text-sm text-muted">{site.contactStripPromo.detail}</p>
+            </div>
+
+            <ul className="space-y-3">
+              {site.contactStripHighlights.map((item) => (
+                <li
+                  key={item}
+                  className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 text-[15px]"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-accent">
+                    <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                  </span>
+                  <span className="leading-snug text-ink">{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <a
+                href={site.phoneHref}
+                className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-blue/40"
+              >
+                <PhoneIcon className="h-5 w-5 shrink-0 text-accent" />
+                <span>
+                  <span className="block text-[11px] font-bold uppercase tracking-wide text-navy">
+                    Call
+                  </span>
+                  <span className="block text-sm font-semibold text-ink">{site.phone}</span>
+                </span>
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-blue/40"
+              >
+                <EnvelopeIcon className="h-5 w-5 shrink-0 text-accent" />
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-bold uppercase tracking-wide text-navy">
+                    Email
+                  </span>
+                  <span className="block truncate text-sm font-semibold text-ink">
+                    {site.email}
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <p className="text-[15px] text-muted">
+              Prefer to visit? Find us at{" "}
+              <span className="font-medium text-ink">{site.location}</span>
             </p>
-            <p className="text-[15px] text-muted">{site.location}</p>
           </div>
           <QuoteForm />
         </div>

@@ -2,6 +2,7 @@ import {
   AboutSection,
   BudgetCta,
   Hero,
+  HomeTrustBar,
   PricingSection,
   QuoteSection,
   ServicesSection,
@@ -19,22 +20,23 @@ export default function Home() {
       <RevealOnScroll>
         <AboutSection />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <RevealOnScroll>
         <WhyUsSection />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <RevealOnScroll>
         <ServicesSection />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <HomeTrustBar />
+      <RevealOnScroll>
         <PricingSection />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <RevealOnScroll>
         <BudgetCta />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <RevealOnScroll>
         <QuoteSection />
       </RevealOnScroll>
-      <RevealOnScroll delay={80}>
+      <RevealOnScroll>
         <TestimonialsSection />
       </RevealOnScroll>
     </>

@@ -38,7 +38,7 @@ export default function AboutPage() {
               </div>
               <div className="relative min-h-[320px]">
                 <Image
-                  src="/assets/images/hero-worker.png"
+                  src="/assets/images/hero-plumber.jpg"
                   alt="Faza Service technician"
                   fill
                   className="object-cover object-top"
