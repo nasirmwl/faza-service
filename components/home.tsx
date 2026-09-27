@@ -224,7 +224,11 @@ export function WhyUsSection() {
             <div className="mb-10 space-y-8">
               <div className="flex gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
-                  <img src="/assets/icons/fast-reliable.svg" alt="" className="h-7 w-7" />
+                  <img
+                    src="/assets/icons/fast-reliable.svg"
+                    alt=""
+                    className="h-[28px] w-[28px] shrink-0 object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="mb-2 text-2xl font-bold">Reliable & On Time</h3>
@@ -236,7 +240,11 @@ export function WhyUsSection() {
               </div>
               <div className="flex gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
-                  <img src="/assets/icons/trained-team.svg" alt="" className="h-7 w-7" />
+                  <img
+                    src="/assets/icons/trained-team.svg"
+                    alt=""
+                    className="h-[28px] w-[28px] shrink-0 object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="mb-2 text-2xl font-bold">Honest & Fair</h3>
@@ -245,7 +253,11 @@ export function WhyUsSection() {
               </div>
               <div className="flex gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
-                  <img src="/assets/icons/plumbing.svg" alt="" className="h-7 w-7" />
+                  <img
+                    src="/assets/icons/quality-work.svg"
+                    alt=""
+                    className="h-[28px] w-[28px] shrink-0 object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="mb-2 text-2xl font-bold">Quality Work</h3>
