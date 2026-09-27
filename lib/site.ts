@@ -4,8 +4,8 @@ export const site = {
   email: "fazaplumbing@gmail.com",
   phone: "(571) 309-2341",
   phoneHref: "tel:5713092341",
-  address: "Fairfax Area, Virginia Region",
-  location: "Fairfax Area, Virginia Region",
+  address: "Fairlakes Area, Virginia Region",
+  location: "Fairlakes Area, Virginia Region",
   quoteEmail: "fazaplumbing@gmail.com",
   contactStripPromo: {
     eyebrow: "New customer offer",
