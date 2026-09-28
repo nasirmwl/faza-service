@@ -18,13 +18,13 @@ export default function Home() {
       <HomeOpeningHighlight />
       <Hero />
       <RevealOnScroll>
-        <AboutSection />
+        <ServicesSection />
       </RevealOnScroll>
       <RevealOnScroll>
         <WhyUsSection />
       </RevealOnScroll>
       <RevealOnScroll>
-        <ServicesSection />
+        <AboutSection />
       </RevealOnScroll>
       <HomeTrustBar />
       <RevealOnScroll>

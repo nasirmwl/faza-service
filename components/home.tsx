@@ -13,76 +13,85 @@ import { QuoteForm } from "@/components/quote-form";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pb-8 pt-4">
-      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-[24px] bg-ice">
-        <div className="pointer-events-none absolute inset-0 hidden md:block">
-          <img
-            src="/assets/shapes/shape-v16.svg"
-            alt=""
-            className="absolute right-0 bottom-0 h-[92%] w-[62%] object-contain object-right-bottom"
+    <section className="relative overflow-hidden pb-8 pt-0 lg:pt-4">
+      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-b-[24px] bg-white lg:rounded-[24px]">
+        <div className="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[820px]">
+          <div
+            className="hero-load-item absolute inset-0"
+            style={{ ["--hero-delay" as string]: "200ms" }}
+          >
+            <Image
+              src="/assets/images/hero-cover.jpg"
+              alt="Faza Service plumber with branded service van"
+              fill
+              priority
+              unoptimized
+              className="min-h-full min-w-full object-cover object-[82%_top] sm:object-[72%_top] lg:object-[56%_center]"
+              sizes="(max-width: 1023px) 100vw, 1395px"
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent from-[0%] via-navy/25 via-[45%] to-navy/92 to-[100%] lg:hidden"
+            aria-hidden
           />
-        </div>
-        <div className="hero-bg-glow pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative grid items-end lg:grid-cols-2">
-          <Container className="relative z-10 py-16 pl-8 pr-6 md:pl-12 lg:py-[120px] lg:pl-16 lg:pr-8 xl:pl-20">
-            <div className="max-w-[590px]">
+          <div
+            className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-white/92 via-white/50 via-[38%] to-transparent to-[52%] lg:block"
+            aria-hidden
+          />
+          <Container className="relative z-10 flex min-h-[560px] flex-col justify-end pb-6 pt-6 sm:min-h-[640px] sm:pb-10 lg:min-h-[820px] lg:justify-center lg:py-[120px] lg:pl-16 lg:pr-8 xl:pl-20">
+            <div className="w-full max-w-[590px] text-left">
               <div
-                className="hero-load-item mb-5"
+                className="hero-load-item mb-4 hidden sm:mb-5 sm:block"
                 style={{ ["--hero-delay" as string]: "40ms" }}
               >
-                <Badge className="!border !border-accent/60 !bg-accent !px-5 !py-3 !text-base !text-navy shadow-[0_8px_24px_rgba(255,206,81,0.4)]">
+                <Badge className="!border !border-accent/60 !bg-accent !px-4 !py-2.5 !text-sm !text-navy shadow-[0_8px_24px_rgba(255,206,81,0.4)] sm:!px-5 sm:!py-3 sm:!text-base">
                   Limited time — new customers
                 </Badge>
               </div>
               <h1
-                className="hero-load-item mb-[18px] text-[44px] font-extrabold leading-[1.07] text-ink md:text-[64px] lg:text-[72px]"
+                className="hero-load-item mb-3 text-[26px] font-extrabold leading-[1.12] !text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:mb-[18px] sm:text-[44px] sm:leading-[1.07] md:text-[64px] lg:text-[72px] lg:!text-ink lg:drop-shadow-none"
                 style={{ ["--hero-delay" as string]: "120ms" }}
               >
                 Reliable Plumbing Services
               </h1>
               <p
-                className="hero-load-item mb-4 max-w-[520px] text-lg leading-[1.67] text-muted"
+                className="hero-load-item mb-5 text-[15px] leading-[1.5] text-white/90 sm:mb-4 sm:text-lg sm:leading-[1.67] lg:text-muted"
                 style={{ ["--hero-delay" as string]: "220ms" }}
               >
                 Quality plumbing. Fair prices. Local service you can trust.
               </p>
               <p
-                className="hero-load-item hero-promo-line mb-10 max-w-[520px] rounded-2xl border border-accent/50 bg-white/70 px-4 py-3 text-base font-semibold leading-[1.5] text-navy backdrop-blur-sm"
+                className="hero-load-item hero-promo-line mb-6 hidden rounded-2xl border border-accent/50 bg-white px-4 py-3 text-sm font-semibold leading-[1.5] text-navy sm:mb-10 sm:block sm:text-base lg:bg-white/70 lg:backdrop-blur-sm"
                 style={{ ["--hero-delay" as string]: "320ms" }}
               >
                 40% OFF Your First Service Call — Up to $100 off. New customers
                 only.
               </p>
               <div
-                className="hero-load-item flex flex-wrap items-center gap-4"
+                className="hero-load-item flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
                 style={{ ["--hero-delay" as string]: "420ms" }}
               >
-                <Button href="/quote" arrow className="hero-primary-cta">
+                <Button
+                  href="/quote"
+                  arrow
+                  className="hero-primary-cta w-full !px-6 !py-[18px] !text-base sm:w-auto sm:!px-[38px] sm:!py-[26px] sm:!text-lg"
+                >
                   Get a quote
                 </Button>
-                <Button href="/about" variant="secondary">
+                <Button
+                  href="/about"
+                  variant="secondary"
+                  className="w-full !border-white !px-6 !py-[18px] !text-base !text-white hover:!border-accent hover:!bg-accent hover:!text-navy sm:w-auto sm:!px-[38px] sm:!py-[26px] sm:!text-lg lg:!border-ink lg:!text-ink lg:hover:!border-navy lg:hover:!bg-navy lg:hover:!text-white"
+                >
                   More about us
                 </Button>
               </div>
             </div>
           </Container>
-          <div
-            className="hero-load-item relative h-[420px] w-full self-stretch px-2 sm:px-4 lg:h-auto lg:min-h-[640px] lg:px-6"
-            style={{ ["--hero-delay" as string]: "200ms" }}
-          >
-            <Image
-              src="/assets/images/hero-worker.png"
-              alt="Faza Service technician ready for home repairs"
-              fill
-              priority
-              className="object-contain object-bottom"
-              sizes="(max-width: 1024px) 100vw, 52vw"
-            />
-          </div>
         </div>
       </div>
 
-      <Container className="relative z-10 -mt-6 md:-mt-10">
+      <Container className="relative z-10 mt-4 md:-mt-10">
         <div className="grid overflow-hidden rounded-[24px] border border-line bg-white lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch">
           <div className="flex flex-col justify-start border-b border-line bg-paper/40 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
             <div className="mb-3 flex items-center gap-3">
@@ -216,13 +225,13 @@ export function AboutSection() {
 
 export function WhyUsSection() {
   return (
-    <section className="pb-20 lg:pb-[120px]">
+    <section className="py-20 lg:py-[100px]">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="mb-10 text-lg font-bold text-navy">Why us?</p>
-            <div className="mb-10 space-y-8">
-              <div className="flex gap-5">
+        <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-16">
+          <div className="flex flex-col justify-center">
+            <p className="mb-6 text-lg font-bold text-navy lg:mb-8">Why us?</p>
+            <div className="mb-8 space-y-7 lg:mb-10 lg:space-y-8">
+              <div className="flex items-start gap-4 sm:gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
                   <img
                     src="/assets/icons/fast-reliable.svg"
@@ -230,15 +239,15 @@ export function WhyUsSection() {
                     className="h-[28px] w-[28px] shrink-0 object-contain"
                   />
                 </div>
-                <div>
-                  <h3 className="mb-2 text-2xl font-bold">Reliable & On Time</h3>
+                <div className="pt-0.5">
+                  <h3 className="mb-2 text-xl font-bold sm:text-2xl">Reliable & On Time</h3>
                   <p>
                     Clear communication, flexible scheduling, and dependable
                     service.
                   </p>
                 </div>
               </div>
-              <div className="flex gap-5">
+              <div className="flex items-start gap-4 sm:gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
                   <img
                     src="/assets/icons/trained-team.svg"
@@ -246,12 +255,12 @@ export function WhyUsSection() {
                     className="h-[28px] w-[28px] shrink-0 object-contain"
                   />
                 </div>
-                <div>
-                  <h3 className="mb-2 text-2xl font-bold">Honest & Fair</h3>
+                <div className="pt-0.5">
+                  <h3 className="mb-2 text-xl font-bold sm:text-2xl">Honest & Fair</h3>
                   <p>Upfront pricing with no unnecessary surprises.</p>
                 </div>
               </div>
-              <div className="flex gap-5">
+              <div className="flex items-start gap-4 sm:gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
                   <img
                     src="/assets/icons/quality-work.svg"
@@ -259,26 +268,26 @@ export function WhyUsSection() {
                     className="h-[28px] w-[28px] shrink-0 object-contain"
                   />
                 </div>
-                <div>
-                  <h3 className="mb-2 text-2xl font-bold">Quality Work</h3>
+                <div className="pt-0.5">
+                  <h3 className="mb-2 text-xl font-bold sm:text-2xl">Quality Work</h3>
                   <p>
                     We take pride in every job and treat your home with care.
                   </p>
                 </div>
               </div>
             </div>
-            <Button href="/quote" arrow>
+            <Button href="/quote" arrow className="w-fit">
               Get a quote
             </Button>
           </div>
-          <div className="overflow-hidden rounded-[24px]">
+          <div className="relative h-full min-h-[300px] overflow-hidden rounded-[24px] sm:min-h-[360px]">
             <Image
               src="/assets/images/about-team.jpg"
               alt="Professional Faza Service team"
-              width={1180}
-              height={900}
+              fill
               unoptimized
-              className="h-full w-full object-cover"
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         </div>
@@ -348,7 +357,7 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
 const trustBarStats = [
   { value: `${site.years}+`, label: "Years serving local homeowners" },
   { value: "40%", label: "Off your first service call" },
-  { value: "3", label: "Specialty plumbing services" },
+  { value: "6", label: "Specialty plumbing services" },
   { value: "Clear", label: "Upfront pricing before we start" },
 ] as const;
 
@@ -457,39 +466,121 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
 export function BudgetCta() {
   return (
     <section className="bg-paper pb-20 lg:pb-[80px]">
-      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-[24px] bg-navy px-6 py-16 text-white md:px-16 lg:py-[94px]">
-        <img
-          src="/assets/shapes/shape-v12.svg"
-          alt=""
-          className="pointer-events-none absolute -left-24 top-1/2 hidden w-[55%] -translate-y-1/2 opacity-90 lg:block"
-        />
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div className="max-w-[550px]">
-            <h2 className="mb-8 text-[36px] font-extrabold leading-[1.2] !text-white md:text-[48px]">
-              Get a budget today for your new project!
-            </h2>
-            <Button href="/quote" arrow>
-              Get a quote
-            </Button>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2">
+      <Container className="max-w-[1395px]">
+        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-linear-to-br from-navy via-[#1e3d72] to-[#152d52] px-6 py-10 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div
+            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/15 blur-3xl"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -bottom-16 left-1/4 h-48 w-48 rounded-full bg-blue/20 blur-3xl"
+            aria-hidden
+          />
+          <img
+            src="/assets/shapes/shape-v12.svg"
+            alt=""
+            className="pointer-events-none absolute -left-16 top-1/2 w-[min(85%,520px)] -translate-y-1/2 opacity-40 sm:opacity-55 md:-left-8 lg:w-[48%] lg:opacity-70"
+          />
+          <div className="relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16">
             <div>
-              <p className="mb-2 text-white/70">Call us</p>
-              <a href={site.phoneHref} className="inline-flex items-center gap-3 text-xl font-bold text-white hover:text-accent">
-                <PhoneIcon className="h-6 w-6 text-accent" />
-                {site.phone}
-              </a>
+              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-accent sm:text-sm">
+                {site.contactStripPromo.eyebrow}
+              </p>
+              <span className="mb-4 inline-flex items-center rounded-lg bg-accent px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-navy shadow-[0_4px_14px_rgba(255,206,81,0.35)] sm:text-[13px]">
+                40% OFF first call
+              </span>
+              <h2 className="mb-4 max-w-[520px] text-[28px] font-extrabold leading-[1.15] !text-white sm:text-[36px] md:text-[42px]">
+                Get a clear quote for your plumbing job today
+              </h2>
+              <p className="mb-6 max-w-[480px] text-base leading-relaxed text-white/80 sm:text-lg">
+                {site.contactStripPromo.detail}. Tell us what you need — we&apos;ll
+                respond with upfront pricing before any work starts.
+              </p>
+              <ul className="mb-8 space-y-2.5 lg:hidden">
+                {site.contactStripHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-3 text-sm text-white/90 sm:text-[15px]"
+                  >
+                    <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-accent ring-1 ring-white/15">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Button href="/quote" arrow className="w-full sm:w-auto">
+                  Get a quote
+                </Button>
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-[38px] py-[26px] text-lg font-bold leading-none text-white transition hover:border-accent/50 hover:bg-white/10 sm:w-auto"
+                >
+                  <PhoneIcon className="h-5 w-5 text-accent" />
+                  Call {site.phone}
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="mb-2 text-white/70">Email us</p>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 text-xl font-bold text-white hover:text-accent">
-                <EnvelopeIcon className="h-6 w-6 text-accent" />
-                {site.email}
-              </a>
+
+            <div className="rounded-[20px] border border-white/12 bg-white/[0.07] p-5 backdrop-blur-sm sm:p-7 lg:p-8">
+              <p className="mb-5 text-center text-sm font-bold uppercase tracking-wide text-white/70 lg:text-left">
+                Reach us directly
+              </p>
+              <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
+                <a
+                  href={site.phoneHref}
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-navy/40 p-4 transition hover:border-accent/40 hover:bg-white/10 sm:p-5"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)]">
+                    <PhoneIcon className="h-6 w-6" />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-white/60">
+                      Call us
+                    </span>
+                    <span className="block truncate text-lg font-extrabold text-white group-hover:text-accent">
+                      {site.phone}
+                    </span>
+                  </span>
+                </a>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-navy/40 p-4 transition hover:border-accent/40 hover:bg-white/10 sm:p-5"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)]">
+                    <EnvelopeIcon className="h-6 w-6" />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-white/60">
+                      Email us
+                    </span>
+                    <span className="block truncate text-base font-extrabold text-white group-hover:text-accent sm:text-lg">
+                      {site.email}
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <ul className="hidden space-y-3 border-t border-white/10 pt-6 lg:block">
+                {site.contactStripHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 text-[15px] text-white/90"
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/20 text-accent">
+                      <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-center text-sm text-white/55 lg:mt-6 lg:text-left">
+                Serving {site.location}
+              </p>
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
