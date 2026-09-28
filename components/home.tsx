@@ -189,7 +189,8 @@ export function AboutSection() {
   return (
     <section className="py-20 lg:py-[120px]">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+          <p className="text-lg font-bold text-navy lg:hidden">About</p>
           <div className="overflow-hidden rounded-[24px]">
             <Image
               src="/assets/images/about-faza-faucet.jpg"
@@ -201,7 +202,7 @@ export function AboutSection() {
             />
           </div>
           <div>
-            <p className="mb-4 text-lg font-bold text-navy">About</p>
+            <p className="mb-4 hidden text-lg font-bold text-navy lg:block">About</p>
             <h2 className="mb-6 max-w-[540px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
               Plumbing You Can Count On
             </h2>
@@ -227,9 +228,22 @@ export function WhyUsSection() {
   return (
     <section className="py-20 lg:py-[100px]">
       <Container>
-        <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-16">
-          <div className="flex flex-col justify-center">
-            <p className="mb-6 text-lg font-bold text-navy lg:mb-8">Why us?</p>
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-14 xl:gap-16">
+          <p className="text-lg font-bold text-navy lg:hidden">Why us?</p>
+          <div className="relative min-h-[280px] overflow-hidden rounded-[24px] sm:min-h-[360px] lg:order-2 lg:h-full lg:min-h-[300px]">
+            <Image
+              src="/assets/images/about-team.jpg"
+              alt="Professional Faza Service team"
+              fill
+              unoptimized
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          <div className="flex flex-col justify-center lg:order-1">
+            <p className="mb-6 hidden text-lg font-bold text-navy lg:mb-8 lg:block">
+              Why us?
+            </p>
             <div className="mb-8 space-y-7 lg:mb-10 lg:space-y-8">
               <div className="flex items-start gap-4 sm:gap-5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
@@ -279,16 +293,6 @@ export function WhyUsSection() {
             <Button href="/quote" arrow className="w-fit">
               Get a quote
             </Button>
-          </div>
-          <div className="relative h-full min-h-[300px] overflow-hidden rounded-[24px] sm:min-h-[360px]">
-            <Image
-              src="/assets/images/about-team.jpg"
-              alt="Professional Faza Service team"
-              fill
-              unoptimized
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
           </div>
         </div>
       </Container>
@@ -357,7 +361,7 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
 const trustBarStats = [
   { value: `${site.years}+`, label: "Years serving local homeowners" },
   { value: "40%", label: "Off your first service call" },
-  { value: "6", label: "Specialty plumbing services" },
+  { value: "9", label: "Specialty plumbing services" },
   { value: "Clear", label: "Upfront pricing before we start" },
 ] as const;
 

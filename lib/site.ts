@@ -59,6 +59,34 @@ export const plans = [
 
 export const services = [
   {
+    slug: "faucet-fixture-replacement",
+    title: "Faucet & Fixture Replacement",
+    excerpt:
+      "Professional replacement of faucets, fixtures, and everyday plumbing components.",
+    description:
+      "We replace leaky or outdated faucets and fixtures with quality parts so your sinks and showers work cleanly again.",
+    image: "/assets/services/plumbing.jpg",
+    icon: "/assets/icons/plumbing.svg",
+  },
+  {
+    slug: "water-heater-services",
+    title: "Water Heater Services",
+    excerpt: "Water heater replacement and essential plumbing connections.",
+    description:
+      "From failed units to new installs, we handle water heater replacement and the plumbing connections your home needs.",
+    image: "/assets/services/water-heater.jpg",
+    icon: "/assets/icons/water-heater.svg",
+  },
+  {
+    slug: "garbage-disposal",
+    title: "Garbage Disposal",
+    excerpt: "Garbage disposal replacement and installation for your kitchen.",
+    description:
+      "We install and replace garbage disposals so your kitchen sink drains smoothly and quietly.",
+    image: "/assets/services/garbage-disposal.jpg",
+    icon: "/assets/icons/garbage-disposal.svg",
+  },
+  {
     slug: "toilet-rebuild-replacement",
     title: "Toilet Rebuild & Replacement",
     excerpt:
