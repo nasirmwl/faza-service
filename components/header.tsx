@@ -15,18 +15,44 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [transparent, setTransparent] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+
+      setScrolled(y > 8);
+
+      if (y <= 8) {
+        setTransparent(false);
+      } else if (delta > 2) {
+        setTransparent(true);
+      } else if (delta < -2) {
+        setTransparent(false);
+      }
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const solid = !transparent || open;
+
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-[0_10px_28px_rgba(22,28,36,0.12)]" : "shadow-none"
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        solid
+          ? `bg-white ${
+              scrolled
+                ? "shadow-[0_10px_28px_rgba(22,28,36,0.12)]"
+                : "shadow-none"
+            }`
+          : "bg-transparent shadow-none"
       }`}
     >
       <Container>
