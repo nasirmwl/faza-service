@@ -470,8 +470,8 @@ export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
 export function BudgetCta() {
   return (
     <section className="bg-paper pb-20 lg:pb-[80px]">
-      <Container className="max-w-[1395px]">
-        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-[#12305f] px-6 py-10 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+      <Container className="max-w-[1395px] max-[390px]:px-4">
+        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-[#12305f] px-4 py-8 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[52%]">
             <Image
               src="/assets/images/footer-bg.jpg"
@@ -483,18 +483,18 @@ export function BudgetCta() {
             />
             <div className="absolute inset-x-0 top-0 h-[55%] bg-linear-to-b from-[#12305f] to-transparent" />
           </div>
-          <div className="relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16">
-            <div>
+          <div className="relative z-10 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16">
+            <div className="min-w-0">
               <p className="mb-3 text-xs font-bold uppercase tracking-wide text-accent sm:text-sm">
                 {site.contactStripPromo.eyebrow}
               </p>
               <span className="mb-4 inline-flex items-center rounded-lg bg-accent px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-navy shadow-[0_4px_14px_rgba(255,206,81,0.35)] sm:text-[13px]">
                 40% OFF first call
               </span>
-              <h2 className="mb-4 max-w-[520px] text-[28px] font-extrabold leading-[1.15] !text-white sm:text-[36px] md:text-[42px]">
+              <h2 className="mb-4 max-w-[520px] text-[26px] font-extrabold leading-[1.15] !text-white sm:text-[36px] md:text-[42px]">
                 Get a clear quote for your plumbing job today
               </h2>
-              <p className="mb-6 max-w-[480px] text-base leading-relaxed text-white/80 sm:text-lg">
+              <p className="mb-6 max-w-[480px] text-[15px] leading-relaxed text-white/80 sm:text-lg">
                 {site.contactStripPromo.detail}. Tell us what you need — we&apos;ll
                 respond with upfront pricing before any work starts.
               </p>
@@ -511,53 +511,57 @@ export function BudgetCta() {
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button href="/quote" arrow className="w-full sm:w-auto">
+              <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Button
+                  href="/quote"
+                  arrow
+                  className="w-full !px-5 !py-[18px] !text-base sm:w-auto sm:!px-[38px] sm:!py-[26px] sm:!text-lg"
+                >
                   Get a quote
                 </Button>
                 <a
                   href={site.phoneHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-[38px] py-[26px] text-lg font-bold leading-none text-white transition hover:border-accent/50 hover:bg-white/10 sm:w-auto"
+                  className="inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-[18px] text-base font-bold leading-none text-white transition hover:border-accent/50 hover:bg-white/10 sm:w-auto sm:px-[38px] sm:py-[26px] sm:text-lg"
                 >
-                  <PhoneIcon className="h-5 w-5 text-accent" />
-                  Call {site.phone}
+                  <PhoneIcon className="h-5 w-5 shrink-0 text-accent" />
+                  <span className="truncate">Call {site.phone}</span>
                 </a>
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-white/12 bg-white/[0.07] p-5 backdrop-blur-sm sm:p-7 lg:p-8">
-              <p className="mb-5 text-center text-sm font-bold uppercase tracking-wide text-white/70 lg:text-left">
+            <div className="min-w-0 overflow-hidden rounded-[20px] border border-white/12 bg-white/[0.07] p-4 backdrop-blur-sm sm:p-7 lg:p-8">
+              <p className="mb-4 text-center text-sm font-bold uppercase tracking-wide text-white/70 sm:mb-5 lg:text-left">
                 Reach us directly
               </p>
-              <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
+              <div className="mb-5 grid min-w-0 gap-3 sm:mb-6 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
                 <a
                   href={site.phoneHref}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-navy/40 p-4 transition hover:border-accent/40 hover:bg-white/10 sm:p-5"
+                  className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-navy/40 p-3 transition hover:border-accent/40 hover:bg-white/10 sm:gap-4 sm:p-5"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)]">
-                    <PhoneIcon className="h-6 w-6" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)] sm:h-12 sm:w-12">
+                    <PhoneIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
-                  <span className="min-w-0 text-left">
+                  <span className="min-w-0 flex-1 text-left">
                     <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-white/60">
                       Call us
                     </span>
-                    <span className="block truncate text-lg font-extrabold text-white group-hover:text-accent">
+                    <span className="block text-[15px] font-extrabold text-white group-hover:text-accent sm:text-lg">
                       {site.phone}
                     </span>
                   </span>
                 </a>
                 <a
                   href={`mailto:${site.email}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-navy/40 p-4 transition hover:border-accent/40 hover:bg-white/10 sm:p-5"
+                  className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-navy/40 p-3 transition hover:border-accent/40 hover:bg-white/10 sm:gap-4 sm:p-5"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)]">
-                    <EnvelopeIcon className="h-6 w-6" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-navy shadow-[0_6px_18px_rgba(255,206,81,0.25)] sm:h-12 sm:w-12">
+                    <EnvelopeIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
-                  <span className="min-w-0 text-left">
+                  <span className="min-w-0 flex-1 text-left">
                     <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-white/60">
                       Email us
                     </span>
-                    <span className="block truncate text-base font-extrabold text-white group-hover:text-accent sm:text-lg">
+                    <span className="block break-all text-sm font-extrabold leading-snug text-white group-hover:text-accent sm:break-normal sm:text-base lg:text-lg">
                       {site.email}
                     </span>
                   </span>
@@ -576,7 +580,7 @@ export function BudgetCta() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-center text-sm text-white/55 lg:mt-6 lg:text-left">
+              <p className="mt-4 text-center text-sm text-white/55 sm:mt-5 lg:mt-6 lg:text-left">
                 Serving {site.location}
               </p>
             </div>
@@ -589,35 +593,16 @@ export function BudgetCta() {
 
 export function TestimonialsSection() {
   return (
-    <section className="relative overflow-hidden pt-20 pb-20 lg:pt-[120px] lg:pb-[110px]">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, #62b4f6 0%, #9ad6ff 38%, #d4eeff 72%, #eaf6ff 100%)",
-        }}
-        aria-hidden
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[360px] sm:h-[420px] lg:h-[480px]">
-        <Image
-          src="/assets/images/testimonials-bg-mobile.jpg"
-          alt=""
-          fill
-          unoptimized
-          className="object-cover object-[center_62%] md:hidden"
-          sizes="100vw"
-        />
+    <section className="relative overflow-hidden bg-white pt-20 pb-20 lg:pt-[120px] lg:pb-[110px]">
+      <div className="pointer-events-none absolute inset-0">
         <Image
           src="/assets/images/testimonials-bg.jpg"
           alt=""
           fill
           unoptimized
-          className="hidden object-cover object-[center_52%] md:block"
+          // lets make image to be 100% width 
+          className="object-bottom object-cover"
           sizes="100vw"
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-[#d4eeff] to-transparent"
-          aria-hidden
         />
       </div>
       <Container className="relative z-10">
