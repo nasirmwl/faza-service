@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button, Container } from "./ui";
 import { ArrowRight } from "./icons";
@@ -5,16 +6,27 @@ import { nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-navy text-white">
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block">
-        <img
-          src="/assets/shapes/shape-v1.svg"
+    <footer className="relative overflow-hidden bg-[#12305f] text-white">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] overflow-hidden mask-[linear-gradient(to_bottom,transparent_0%,black_42%)] md:h-[64%]">
+        <Image
+          src="/assets/images/footer-bg-mobile.png"
           alt=""
-          className="h-full w-full object-cover object-left"
+          fill
+          unoptimized
+          className="scale-125 object-cover object-[center_78%] blur-md md:hidden"
+          sizes="100vw"
+        />
+        <Image
+          src="/assets/images/footer-bg.jpg"
+          alt=""
+          fill
+          unoptimized
+          className="hidden scale-125 object-cover object-[center_74%] blur-md md:block"
+          sizes="100vw"
         />
       </div>
 
-      <div className="relative -mb-10 pt-6">
+      <div className="relative z-10 -mb-10 pt-6">
         <Container>
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-[38px] py-[38px] text-ink md:flex-row md:items-center">
             <div className="max-w-xl">

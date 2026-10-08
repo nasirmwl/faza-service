@@ -13,8 +13,8 @@ import { QuoteForm } from "@/components/quote-form";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pb-8 pt-0 lg:pt-4">
-      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-b-[24px] bg-white lg:rounded-[24px]">
+    <section className="relative overflow-hidden pb-8 pt-0">
+      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-b-[24px] bg-white">
         <div className="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[820px]">
           <div
             className="hero-load-item absolute inset-0"
@@ -359,7 +359,7 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
 }
 
 const trustBarStats = [
-  { value: `${site.years}+`, label: "Years serving local homeowners" },
+  { value: "Decade", label: "Rooted in local homes" },
   { value: "40%", label: "Off your first service call" },
   { value: "9", label: "Specialty plumbing services" },
   { value: "Clear", label: "Upfront pricing before we start" },
@@ -471,20 +471,18 @@ export function BudgetCta() {
   return (
     <section className="bg-paper pb-20 lg:pb-[80px]">
       <Container className="max-w-[1395px]">
-        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-linear-to-br from-navy via-[#1e3d72] to-[#152d52] px-6 py-10 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-          <div
-            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/15 blur-3xl"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -bottom-16 left-1/4 h-48 w-48 rounded-full bg-blue/20 blur-3xl"
-            aria-hidden
-          />
-          <img
-            src="/assets/shapes/shape-v12.svg"
-            alt=""
-            className="pointer-events-none absolute -left-16 top-1/2 w-[min(85%,520px)] -translate-y-1/2 opacity-40 sm:opacity-55 md:-left-8 lg:w-[48%] lg:opacity-70"
-          />
+        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-[#12305f] px-6 py-10 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[52%]">
+            <Image
+              src="/assets/images/footer-bg.jpg"
+              alt=""
+              fill
+              unoptimized
+              className="object-cover object-[center_72%]"
+              sizes="(max-width: 1395px) 100vw, 1395px"
+            />
+            <div className="absolute inset-x-0 top-0 h-[55%] bg-linear-to-b from-[#12305f] to-transparent" />
+          </div>
           <div className="relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-wide text-accent sm:text-sm">
@@ -591,8 +589,38 @@ export function BudgetCta() {
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 lg:py-[120px]">
-      <Container>
+    <section className="relative overflow-hidden pt-20 pb-20 lg:pt-[120px] lg:pb-[110px]">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, #62b4f6 0%, #9ad6ff 38%, #d4eeff 72%, #eaf6ff 100%)",
+        }}
+        aria-hidden
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[360px] sm:h-[420px] lg:h-[480px]">
+        <Image
+          src="/assets/images/testimonials-bg-mobile.jpg"
+          alt=""
+          fill
+          unoptimized
+          className="object-cover object-[center_62%] md:hidden"
+          sizes="100vw"
+        />
+        <Image
+          src="/assets/images/testimonials-bg.jpg"
+          alt=""
+          fill
+          unoptimized
+          className="hidden object-cover object-[center_52%] md:block"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-[#d4eeff] to-transparent"
+          aria-hidden
+        />
+      </div>
+      <Container className="relative z-10">
         <div className="mx-auto mb-14 max-w-[640px] text-center">
           <p className="mb-4 text-lg font-bold text-navy">Testimonials</p>
           <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">

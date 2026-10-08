@@ -14,12 +14,7 @@ export function Testimonials() {
 
   return (
     <div className="relative">
-      <div className="relative overflow-hidden rounded-[30px] bg-ice px-8 py-16 md:px-[76px] md:py-[100px]">
-        <img
-          src="/assets/shapes/shape-v17.svg"
-          alt=""
-          className="pointer-events-none absolute right-0 top-0 h-full w-[38%] object-cover object-left"
-        />
+      <div className="relative overflow-hidden rounded-[30px] border border-white/70 bg-white/80 px-8 py-16 shadow-[0_18px_50px_rgba(26,56,106,0.1)] backdrop-blur-sm md:px-[76px] md:py-[100px]">
         <div className="relative z-10 max-w-[760px]">
           <h3 className="mb-12 text-[28px] font-bold leading-[1.3] text-ink md:text-[42px]">
             “{item.quote}”

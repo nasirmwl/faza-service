@@ -4,8 +4,8 @@ export const site = {
   email: "fazaplumbing@gmail.com",
   phone: "(571) 309-2341",
   phoneHref: "tel:5713092341",
-  address: "Fairlakes Area, Virginia Region",
-  location: "Fairlakes Area, Virginia Region",
+  address: "Fairfax, Virginia",
+  location: "Fairfax, Virginia",
   quoteEmail: "fazaplumbing@gmail.com",
   contactStripPromo: {
     eyebrow: "New customer offer",
@@ -14,10 +14,9 @@ export const site = {
   },
   contactStripHighlights: [
     "Upfront pricing before we start",
-    "10+ years serving local homeowners",
+    "A decade rooted in local homes",
     "Drains, leaks, water heaters & more",
   ],
-  years: 10,
 };
 
 export const nav = [
@@ -153,21 +152,21 @@ export const testimonials = [
     quote:
       "I hired Faza Service to fix my faucet and I was impressed with their professionalism and speed. Excellent job!",
     name: "Christopher Doe",
-    city: "Charlottesville",
+    city: "Fairfax",
     avatar: "/assets/avatars/christopher.png",
   },
   {
     quote:
       "Thanks to the plumber, my bathroom now looks amazing. The result exceeded my expectations.",
     name: "Sophie Moore",
-    city: "Charlottesville",
+    city: "Fairfax",
     avatar: "/assets/avatars/sophie.png",
   },
   {
     quote:
       "The plumber I hired to repair my fence was efficient and friendly. My fence looks brand new.",
     name: "Emily Thompson",
-    city: "Charlottesville",
+    city: "Fairfax",
     avatar: "/assets/avatars/emily.png",
   },
 ];
