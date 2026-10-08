@@ -15,7 +15,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [transparent, setTransparent] = useState(false);
+  const [frosted, setFrosted] = useState(false);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -28,11 +28,11 @@ export function Header() {
       setScrolled(y > 8);
 
       if (y <= 8) {
-        setTransparent(false);
+        setFrosted(false);
       } else if (delta > 2) {
-        setTransparent(true);
+        setFrosted(true);
       } else if (delta < -2) {
-        setTransparent(false);
+        setFrosted(false);
       }
     };
 
@@ -41,18 +41,18 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = !transparent || open;
+  const solid = !frosted || open;
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         solid
-          ? `bg-white ${
+          ? `border-transparent bg-white backdrop-blur-none ${
               scrolled
                 ? "shadow-[0_10px_28px_rgba(22,28,36,0.12)]"
                 : "shadow-none"
             }`
-          : "bg-transparent shadow-none"
+          : "border-black/[0.06] bg-white/70 shadow-[0_8px_32px_rgba(22,28,36,0.06)] backdrop-blur-xl backdrop-saturate-150"
       }`}
     >
       <Container>

@@ -5,15 +5,27 @@ import { FormEvent, Suspense, useState } from "react";
 import { Button } from "./ui";
 import { plans, services, site } from "@/lib/site";
 
-export function QuoteForm({ compact = false }: { compact?: boolean }) {
+export function QuoteForm({
+  compact = false,
+  glass = false,
+}: {
+  compact?: boolean;
+  glass?: boolean;
+}) {
   return (
     <Suspense>
-      <QuoteFormFields compact={compact} />
+      <QuoteFormFields compact={compact} glass={glass} />
     </Suspense>
   );
 }
 
-function QuoteFormFields({ compact = false }: { compact?: boolean }) {
+function QuoteFormFields({
+  compact = false,
+  glass = false,
+}: {
+  compact?: boolean;
+  glass?: boolean;
+}) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -62,9 +74,16 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
     }
   }
 
+  const shell = glass
+    ? "border-white/70 bg-white/55 shadow-[0_18px_50px_rgba(26,56,106,0.14)] backdrop-blur-xl backdrop-saturate-150"
+    : "border-line bg-white";
+  const field = glass
+    ? "border-white/80 bg-white/70 backdrop-blur-sm"
+    : "border-line bg-paper";
+
   if (sent) {
     return (
-      <div className="rounded-[24px] border border-line bg-white p-10 text-center">
+      <div className={`rounded-[24px] border p-10 text-center ${shell}`}>
         <h3 className="mb-3 text-2xl font-bold">Thank you!</h3>
         <p>Your request has been received. A Faza Service specialist will contact you shortly.</p>
       </div>
@@ -73,18 +92,18 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
 
   return (
     <form
-      className={`rounded-[24px] border border-line bg-white ${compact ? "p-6 md:p-8" : "p-8 md:p-12"}`}
+      className={`rounded-[24px] border ${shell} ${compact ? "p-6 md:p-8" : "p-8 md:p-12"}`}
       onSubmit={onSubmit}
     >
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Full name" name="name" required />
-        <Field label="Email" name="email" type="email" required />
-        <Field label="Phone" name="phone" type="tel" required />
+        <Field label="Full name" name="name" fieldClass={field} required />
+        <Field label="Email" name="email" type="email" fieldClass={field} required />
+        <Field label="Phone" name="phone" type="tel" fieldClass={field} required />
         <label className="block">
           <span className="mb-2 block text-[15px] font-bold text-ink">Service</span>
           <select
             name="service"
-            className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+            className={`h-[62px] w-full rounded-xl border px-5 text-ink outline-none transition focus:border-blue ${field}`}
             defaultValue=""
             required
           >
@@ -102,7 +121,7 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
           <span className="mb-2 block text-[15px] font-bold text-ink">Package</span>
           <select
             name="plan"
-            className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+            className={`h-[62px] w-full rounded-xl border px-5 text-ink outline-none transition focus:border-blue ${field}`}
             defaultValue={plans.some((plan) => plan.name === selectedPlan) ? selectedPlan : ""}
           >
             <option value="">Custom quote</option>
@@ -120,7 +139,7 @@ function QuoteFormFields({ compact = false }: { compact?: boolean }) {
           name="message"
           rows={5}
           required
-          className="w-full rounded-xl border border-line bg-paper px-5 py-4 text-ink outline-none transition focus:border-blue"
+          className={`w-full rounded-xl border px-5 py-4 text-ink outline-none transition focus:border-blue ${field}`}
           placeholder="Tell us what needs to be done"
         />
       </label>
@@ -139,11 +158,13 @@ function Field({
   name,
   type = "text",
   required,
+  fieldClass,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  fieldClass: string;
 }) {
   return (
     <label className="block">
@@ -152,7 +173,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="h-[62px] w-full rounded-xl border border-line bg-paper px-5 text-ink outline-none transition focus:border-blue"
+        className={`h-[62px] w-full rounded-xl border px-5 text-ink outline-none transition focus:border-blue ${fieldClass}`}
       />
     </label>
   );
