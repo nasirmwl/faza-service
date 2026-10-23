@@ -20,15 +20,18 @@ export function Hero() {
             className="hero-load-item absolute inset-0"
             style={{ ["--hero-delay" as string]: "200ms" }}
           >
-            <Image
-              src="/assets/images/hero-cover.jpg"
-              alt="Faza Service plumber with branded service van"
-              fill
-              priority
-              unoptimized
-              className="min-h-full min-w-full object-cover object-[82%_top] sm:object-[72%_top] lg:object-[56%_center]"
-              sizes="(max-width: 1023px) 100vw, 1395px"
-            />
+            <picture className="absolute inset-0 block">
+              <source
+                media="(max-width: 639px)"
+                srcSet="/assets/images/mobile-hero-cover.jpeg"
+              />
+              <img
+                src="/assets/images/hero-cover.jpg"
+                alt="Faza Service plumber with branded service van"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-center sm:object-[72%_top] lg:object-[56%_center]"
+              />
+            </picture>
           </div>
           <div
             className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent from-[0%] via-navy/25 via-[45%] to-navy/92 to-[100%] lg:hidden"
