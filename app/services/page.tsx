@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { PageHero, ServicesSection } from "@/components/home";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Plumbing Services in Fairfax, VA",
   description:
-    "Reliable plumbing solutions for your home, from small repairs to essential replacements.",
+    "Residential plumbing in Fairfax, VA: drains, water heaters, faucets, toilets, sump pumps, disposals, and valve work.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
@@ -13,7 +14,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title="Plumbing Services"
-        description="Reliable plumbing solutions for your home, from small repairs to essential replacements."
+        description="Residential plumbing in Fairfax, from small repairs to essential replacements."
       />
       <ServicesSection hideIntro />
     </>

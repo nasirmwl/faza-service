@@ -4,9 +4,10 @@ import { AboutSection, PageHero, WhyUsSection } from "@/components/home";
 import { Button, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "About us",
+  title: "About Our Fairfax Plumber",
   description:
-    "Faza Service provides reliable plumbing with honest pricing and attention to every detail.",
+    "Faza Service is a Fairfax, Virginia plumber focused on honest pricing, clear communication, and careful work in your home.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -15,7 +16,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Local Service. Personal Care."
-        description="Faza Service is here to provide reliable plumbing service with honest pricing and attention to every detail."
+        description="Faza Service is a Fairfax plumber here for reliable work, honest pricing, and attention to every detail."
         tagline="Your home deserves quality work."
       />
       <AboutSection />

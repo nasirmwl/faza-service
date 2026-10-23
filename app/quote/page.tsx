@@ -5,8 +5,10 @@ import { Badge, Container } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get a quote",
-  description: "Request a budget for your next Faza Service home repair project.",
+  title: "Get a Plumbing Quote in Fairfax",
+  description:
+    "Request a plumbing quote in Fairfax, VA. Tell Faza Service what you need and get a clear estimate before any work starts. Call (571) 309-2341.",
+  alternates: { canonical: "/quote" },
 };
 
 export default function QuotePage() {
@@ -35,7 +37,7 @@ export default function QuotePage() {
         <div className="mx-auto max-w-[760px] text-center">
           <Badge className="mb-6">Get a quote</Badge>
           <h1 className="mx-auto max-w-[760px] text-[42px] font-extrabold leading-[1.12] md:text-[56px]">
-            Get a budget today for your new project
+            Get a clear plumbing quote today
           </h1>
           <p className="mx-auto mt-5 max-w-[560px]">
             Call {site.phone} or send the form — we’ll reply with a clear estimate.

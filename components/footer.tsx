@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Container } from "./ui";
 import { ArrowRight } from "./icons";
-import { nav, site } from "@/lib/site";
+import { nav, services, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -45,10 +45,10 @@ export function Footer() {
       </div>
 
       <Container className="relative z-10 pt-28 pb-10">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.2fr_1fr]">
           <div>
             <p className="mb-4 text-lg font-bold">Menu</p>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-3">
+            <div className="grid gap-y-3">
               {nav.map((item) => (
                 <Link
                   key={item.href}
@@ -56,6 +56,20 @@ export function Footer() {
                   className="text-lg font-medium text-white/80 transition-colors hover:text-accent"
                 >
                   {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-4 text-lg font-bold">Plumbing services</p>
+            <div className="grid gap-y-3 sm:grid-cols-2 sm:gap-x-8">
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="text-[15px] font-medium text-white/80 transition-colors hover:text-accent"
+                >
+                  {service.title}
                 </Link>
               ))}
             </div>
@@ -71,7 +85,7 @@ export function Footer() {
               {site.phone}
             </a>
             <p className="mb-1 text-white/70">Our location</p>
-            <p className="text-lg font-bold">{site.location}</p>
+            <address className="text-lg font-bold not-italic">{site.location}</address>
           </div>
         </div>
 

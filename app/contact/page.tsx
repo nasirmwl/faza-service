@@ -6,8 +6,10 @@ import { EnvelopeIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Faza Service for a quote, scheduling, or questions about a repair.",
+  title: "Contact a Fairfax Plumber",
+  description:
+    "Call (571) 309-2341 or email fazaplumbing@gmail.com. Faza Service is in Fairfax, Virginia and replies the same business day.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -45,7 +47,7 @@ export default function ContactPage() {
                   <PinIcon className="h-6 w-6 text-accent" />
                   <h2 className="text-[22px] font-bold">Our location</h2>
                 </div>
-                <p>{site.location}</p>
+                <address className="text-lg not-italic">{site.location}</address>
               </div>
             </div>
             <QuoteForm />

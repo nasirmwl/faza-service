@@ -7,7 +7,7 @@ import {
   HeadsetIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { plans, services, site } from "@/lib/site";
+import { faqs, plans, services, site } from "@/lib/site";
 import { Testimonials } from "@/components/testimonials";
 import { QuoteForm } from "@/components/quote-form";
 
@@ -52,13 +52,13 @@ export function Hero() {
                 className="hero-load-item mb-3 text-[26px] font-extrabold leading-[1.12] !text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:mb-[18px] sm:text-[44px] sm:leading-[1.07] md:text-[64px] lg:text-[72px] lg:!text-ink lg:drop-shadow-none"
                 style={{ ["--hero-delay" as string]: "120ms" }}
               >
-                Reliable Plumbing Services
+                Reliable Plumbing in Fairfax
               </h1>
               <p
                 className="hero-load-item mb-5 text-[15px] leading-[1.5] text-white/90 sm:mb-4 sm:text-lg sm:leading-[1.67] lg:text-muted"
                 style={{ ["--hero-delay" as string]: "220ms" }}
               >
-                Quality plumbing. Fair prices. Local service you can trust.
+                Quality plumbing for Fairfax homes. Fair prices. Work you can trust.
               </p>
               <p
                 className="hero-load-item hero-promo-line mb-6 hidden rounded-2xl border border-accent/50 bg-white px-4 py-3 text-sm font-semibold leading-[1.5] text-navy sm:mb-10 sm:block sm:text-base lg:bg-white/70 lg:backdrop-blur-sm"
@@ -211,7 +211,7 @@ export function AboutSection() {
               honesty, quality work, and respect for your home.
             </p>
             <p className="mb-10">
-              We provide dependable residential plumbing services with clear
+              We provide dependable residential plumbing in Fairfax, with clear
               communication, fair pricing, and attention to detail.
             </p>
             <Button href="/about" arrow>
@@ -311,19 +311,19 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
             Plumbing Services
           </h2>
           <p>
-            Reliable plumbing solutions for your home, from small repairs to
-            essential replacements.
+            Reliable plumbing for Fairfax homes, from small repairs to essential
+            replacements.
           </p>
         </div>
         )}
-        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-3">
           {services.map((service) => (
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_2px_8px_rgba(22,28,36,0.06)] transition-transform duration-300 hover:-translate-y-1"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(22,28,36,0.06)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[24px]"
             >
-              <div className="relative h-[220px] overflow-hidden">
+              <div className="relative h-[112px] overflow-hidden sm:h-[220px]">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -332,15 +332,15 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
                   sizes="(max-width: 1024px) 50vw, 388px"
                 />
               </div>
-              <div className="relative flex flex-1 flex-col px-[30px] pb-[42px] pt-[72px] text-center">
-                <div className="absolute left-1/2 top-0 flex h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-3xl bg-white shadow-[0_8px_24px_rgba(22,28,36,0.08)]">
-                  <img src={service.icon} alt="" className="h-14 w-14" />
+              <div className="relative flex flex-1 flex-col px-3 pb-4 pt-9 text-center sm:px-[30px] sm:pb-[42px] sm:pt-[72px]">
+                <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(22,28,36,0.08)] sm:h-[100px] sm:w-[100px] sm:rounded-3xl">
+                  <img src={service.icon} alt="" className="h-8 w-8 sm:h-14 sm:w-14" />
                 </div>
-                <h3 className="mb-1 text-2xl font-bold">{service.title}</h3>
-                <p className="mb-6">{service.excerpt}</p>
-                <span className="mt-auto inline-flex items-center justify-center gap-2 font-bold text-blue">
+                <h3 className="mb-1 text-sm font-bold leading-tight sm:text-2xl">{service.title}</h3>
+                <p className="mb-3 text-xs leading-snug sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
+                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold text-blue sm:gap-2 sm:text-base">
                   Learn more
-                  <span aria-hidden className="text-xl leading-none">
+                  <span aria-hidden className="text-base leading-none sm:text-xl">
                     →
                   </span>
                 </span>
@@ -485,12 +485,6 @@ export function BudgetCta() {
           </div>
           <div className="relative z-10 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16">
             <div className="min-w-0">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-accent sm:text-sm">
-                {site.contactStripPromo.eyebrow}
-              </p>
-              <span className="mb-4 inline-flex items-center rounded-lg bg-accent px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-navy shadow-[0_4px_14px_rgba(255,206,81,0.35)] sm:text-[13px]">
-                40% OFF first call
-              </span>
               <h2 className="mb-4 max-w-[520px] text-[26px] font-extrabold leading-[1.15] !text-white sm:text-[36px] md:text-[42px]">
                 Get a clear quote for your plumbing job today
               </h2>
@@ -612,8 +606,8 @@ export function TestimonialsSection() {
             What people say about our services
           </h2>
           <p>
-            Homeowners across the city trust Faza Service for repairs that are
-            done right the first time.
+            Homeowners in Fairfax trust Faza Service for repairs that are done
+            right the first time.
           </p>
         </div>
         <Testimonials />
@@ -703,6 +697,40 @@ export function QuoteSection() {
             </p>
           </div>
           <QuoteForm />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section className="bg-white py-20 lg:py-[100px]" aria-labelledby="faq-heading">
+      <Container>
+        <div className="mx-auto mb-12 max-w-[680px] text-center">
+          <p className="mb-4 text-lg font-bold text-navy">Questions</p>
+          <h2
+            id="faq-heading"
+            className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]"
+          >
+            Plumbing questions, answered
+          </h2>
+          <p>
+            Straight answers about service in {site.location}, how pricing
+            works, and how to get a quote.
+          </p>
+        </div>
+        <div className="mx-auto max-w-[800px] divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-white">
+          {faqs.map((item) => (
+            <details key={item.question} className="group px-6 py-5 md:px-8">
+              <summary className="cursor-pointer text-lg font-bold text-ink marker:text-navy">
+                {item.question}
+              </summary>
+              <p className="max-w-[68ch] pt-3 text-[15px] leading-relaxed text-muted">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </Container>
     </section>
