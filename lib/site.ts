@@ -170,7 +170,7 @@ export const services = [
       "Water softener installation",
       "A check that the new system is running",
     ],
-    image: "/assets/services/general-repairs.jpg",
+    image: "/assets/services/water-treatment.jpg",
     icon: "/assets/icons/general-repairs.svg",
   },
   {
