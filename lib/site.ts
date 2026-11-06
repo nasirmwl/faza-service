@@ -4,8 +4,8 @@ export const site = {
   email: "fazaplumbing@gmail.com",
   phone: "(571) 309-2341",
   phoneHref: "tel:5713092341",
-  address: "Fairfax, Virginia",
-  location: "Fairfax, Virginia",
+  address: "Northern Virginia",
+  location: "Northern Virginia",
   quoteEmail: "fazaplumbing@gmail.com",
   contactStripPromo: {
     eyebrow: "New customer offer",
@@ -203,7 +203,7 @@ export const services = [
     seoDescription:
       "Faucet and fixture replacement in Fairfax, VA. Faza Service swaps leaky sinks and showers and quotes the job before any work starts.",
     localNote:
-      "A dripping faucet wastes water and stains the sink. For Fairfax homes we replace the fixture, reconnect the supply lines, and check for leaks before we leave.",
+      "A dripping faucet wastes water and stains the sink. For Northern Virginia homes we replace the fixture, reconnect the supply lines, and check for leaks before we leave.",
     includes: [
       "Kitchen and bathroom faucet replacement",
       "Supply line and connection checks",
@@ -237,7 +237,7 @@ export const faqs = [
   {
     question: "Where does Faza Service work?",
     answer:
-      "Faza Service provides residential plumbing in Fairfax, Virginia. Call (571) 309-2341 and we will confirm the visit.",
+      "Faza Service provides residential plumbing in Northern Virginia. Call (571) 309-2341 and we will confirm the visit.",
   },
   {
     question: "How does plumbing pricing work?",

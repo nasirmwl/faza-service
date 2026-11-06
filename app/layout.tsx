@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/assets/images/hero-plumber.jpg",
         width: 1024,
         height: 682,
-        alt: "Faza Service plumber at work in Fairfax, Virginia",
+        alt: "Faza Service plumber at work in Northern Virginia",
       },
     ],
   },

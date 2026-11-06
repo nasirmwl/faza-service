@@ -27,7 +27,7 @@ export function businessJsonLd() {
     "@type": "Plumber",
     name: site.name,
     description:
-      "Residential plumber in Fairfax, Virginia for drains, leaks, water heaters, faucets, toilets, and other home plumbing.",
+      "Residential plumber in Northern Virginia for drains, leaks, water heaters, faucets, toilets, and other home plumbing.",
     url,
     image: `${url}/assets/images/hero-plumber.jpg`,
     logo: `${url}/assets/logo/logo-dark.png`,

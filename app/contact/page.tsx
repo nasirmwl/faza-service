@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact a Fairfax Plumber",
   description:
-    "Call (571) 309-2341 or email fazaplumbing@gmail.com. Faza Service is in Fairfax, Virginia and replies the same business day.",
+    "Call (571) 309-2341 or email fazaplumbing@gmail.com. Faza Service is in Northern Virginia and replies the same business day.",
   alternates: { canonical: "/contact" },
 };
 

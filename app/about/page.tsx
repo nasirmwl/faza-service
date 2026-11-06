@@ -6,7 +6,7 @@ import { Button, Container } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About Our Fairfax Plumber",
   description:
-    "Faza Service is a Fairfax, Virginia plumber focused on honest pricing, clear communication, and careful work in your home.",
+    "Faza Service is a Northern Virginia plumber focused on honest pricing, clear communication, and careful work in your home.",
   alternates: { canonical: "/about" },
 };
 

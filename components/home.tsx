@@ -7,9 +7,7 @@ import {
   HeadsetIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { faqs, plans, services, site } from "@/lib/site";
-import { Testimonials } from "@/components/testimonials";
-import { QuoteForm } from "@/components/quote-form";
+import { plans, services, site } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -55,13 +53,13 @@ export function Hero() {
                 className="hero-load-item mb-3 text-[26px] font-extrabold leading-[1.12] !text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:mb-[18px] sm:text-[44px] sm:leading-[1.07] md:text-[64px] lg:text-[72px] lg:!text-ink lg:drop-shadow-none"
                 style={{ ["--hero-delay" as string]: "120ms" }}
               >
-                Reliable Plumbing in Fairfax
+                Your Trusted Local Plumbing Company in Northern Virginia
               </h1>
               <p
                 className="hero-load-item mb-5 text-[15px] leading-[1.5] text-white/90 sm:mb-4 sm:text-lg sm:leading-[1.67] lg:text-muted"
                 style={{ ["--hero-delay" as string]: "220ms" }}
               >
-                Quality plumbing for Fairfax homes. Fair prices. Work you can trust.
+                Quality plumbing for Northern Virginia homes. Fair prices. Work you can trust.
               </p>
               <p
                 className="hero-load-item hero-promo-line mb-6 hidden rounded-2xl border border-accent/50 bg-white px-4 py-3 text-sm font-semibold leading-[1.5] text-navy sm:mb-10 sm:block sm:text-base lg:bg-white/70 lg:backdrop-blur-sm"
@@ -207,15 +205,19 @@ export function AboutSection() {
           <div>
             <p className="mb-4 hidden text-lg font-bold text-navy lg:block">About</p>
             <h2 className="mb-6 max-w-[540px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              Plumbing You Can Count On
+              Your Trusted Local Plumbing Company in Northern Virginia
             </h2>
+            <p className="mb-5 text-lg font-semibold text-ink">
+              Reliable plumbing. Honest pricing. Service you can trust.
+            </p>
             <p className="mb-5">
-              At Faza Service, we believe good plumbing service starts with
-              honesty, quality work, and respect for your home.
+              At Faza Service, we’re proud to serve Northern Virginia with
+              dependable plumbing solutions, quality workmanship, and the
+              personal care of a local, family-owned business.
             </p>
             <p className="mb-10">
-              We provide dependable residential plumbing in Fairfax, with clear
-              communication, fair pricing, and attention to detail.
+              We treat every home with respect and every customer like a
+              neighbor.
             </p>
             <Button href="/about" arrow>
               About us
@@ -314,7 +316,7 @@ export function ServicesSection({ hideIntro = false }: { hideIntro?: boolean }) 
             Plumbing Services
           </h2>
           <p>
-            Reliable plumbing for Fairfax homes, from small repairs to essential
+            Reliable plumbing for Northern Virginia homes, from small repairs to essential
             replacements.
           </p>
         </div>
@@ -582,158 +584,6 @@ export function BudgetCta() {
               </p>
             </div>
           </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function TestimonialsSection() {
-  return (
-    <section className="relative overflow-hidden bg-white pt-20 pb-20 lg:pt-[120px] lg:pb-[110px]">
-      <div className="pointer-events-none absolute inset-0">
-        <Image
-          src="/assets/images/testimonials-bg.jpg"
-          alt=""
-          fill
-          unoptimized
-          // lets make image to be 100% width 
-          className="object-bottom object-cover"
-          sizes="100vw"
-        />
-      </div>
-      <Container className="relative z-10">
-        <div className="mx-auto mb-14 max-w-[640px] text-center">
-          <p className="mb-4 text-lg font-bold text-navy">Testimonials</p>
-          <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-            What people say about our services
-          </h2>
-          <p>
-            Homeowners in Fairfax trust Faza Service for repairs that are done
-            right the first time.
-          </p>
-        </div>
-        <Testimonials />
-        <div className="mt-12 text-center">
-          <Button href="/quote" arrow>
-            Get a quote
-          </Button>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function QuoteSection() {
-  return (
-    <section id="quote" className="bg-paper py-20 lg:py-[120px]">
-      <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:gap-7">
-            <div>
-              <p className="mb-4 text-lg font-bold text-navy">Get a quote</p>
-              <h2 className="mb-5 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-                Get Your Plumbing Quote
-              </h2>
-              <p className="mb-0">
-                Tell us what plumbing service you need, and we&apos;ll provide you
-                with a clear estimate for the job.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-accent/40 bg-white p-5 shadow-[0_8px_28px_rgba(26,56,106,0.06)] md:p-6">
-              <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
-                {site.contactStripPromo.eyebrow}
-              </p>
-              <p className="mb-1 text-lg font-extrabold leading-tight text-navy md:text-xl">
-                {site.contactStripPromo.title}
-              </p>
-              <p className="text-sm text-muted">{site.contactStripPromo.detail}</p>
-            </div>
-
-            <ul className="space-y-3">
-              {site.contactStripHighlights.map((item) => (
-                <li
-                  key={item}
-                  className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 text-[15px]"
-                >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-accent">
-                    <CheckIcon className="h-3.5 w-3.5 shrink-0" />
-                  </span>
-                  <span className="leading-snug text-ink">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <a
-                href={site.phoneHref}
-                className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-blue/40"
-              >
-                <PhoneIcon className="h-5 w-5 shrink-0 text-accent" />
-                <span>
-                  <span className="block text-[11px] font-bold uppercase tracking-wide text-navy">
-                    Call
-                  </span>
-                  <span className="block text-sm font-semibold text-ink">{site.phone}</span>
-                </span>
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-blue/40"
-              >
-                <EnvelopeIcon className="h-5 w-5 shrink-0 text-accent" />
-                <span className="min-w-0">
-                  <span className="block text-[11px] font-bold uppercase tracking-wide text-navy">
-                    Email
-                  </span>
-                  <span className="block truncate text-sm font-semibold text-ink">
-                    {site.email}
-                  </span>
-                </span>
-              </a>
-            </div>
-
-            <p className="text-[15px] text-muted">
-              Prefer to visit? Find us at{" "}
-              <span className="font-medium text-ink">{site.location}</span>
-            </p>
-          </div>
-          <QuoteForm />
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function FaqSection() {
-  return (
-    <section className="bg-white py-20 lg:py-[100px]" aria-labelledby="faq-heading">
-      <Container>
-        <div className="mx-auto mb-12 max-w-[680px] text-center">
-          <p className="mb-4 text-lg font-bold text-navy">Questions</p>
-          <h2
-            id="faq-heading"
-            className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]"
-          >
-            Plumbing questions, answered
-          </h2>
-          <p>
-            Straight answers about service in {site.location}, how pricing
-            works, and how to get a quote.
-          </p>
-        </div>
-        <div className="mx-auto max-w-[800px] divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-white">
-          {faqs.map((item) => (
-            <details key={item.question} className="group px-6 py-5 md:px-8">
-              <summary className="cursor-pointer text-lg font-bold text-ink marker:text-navy">
-                {item.question}
-              </summary>
-              <p className="max-w-[68ch] pt-3 text-[15px] leading-relaxed text-muted">
-                {item.answer}
-              </p>
-            </details>
-          ))}
         </div>
       </Container>
     </section>
