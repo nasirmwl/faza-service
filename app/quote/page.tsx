@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { QuoteForm } from "@/components/quote-form";
+import { SiteQuoteForm } from "@/components/site-quote-form";
 import { Badge, Container } from "@/components/ui";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Get a Plumbing Quote in Fairfax",
-  description:
-    "Request a plumbing quote in Fairfax, VA. Tell Faza Service what you need and get a clear estimate before any work starts. Call (571) 309-2341.",
-  alternates: { canonical: "/quote" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { quote } = await getContent();
 
-export default function QuotePage() {
+  return {
+    title: quote.seoTitle,
+    description: quote.seoDescription,
+    alternates: { canonical: "/quote" },
+  };
+}
+
+export default async function QuotePage() {
+  const { quote, settings } = await getContent();
+
   return (
     <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <Image
-          src="/assets/images/testimonials-bg.jpg"
+          src={quote.backgroundDesktop}
           alt=""
           fill
           unoptimized
@@ -24,7 +29,7 @@ export default function QuotePage() {
           sizes="100vw"
         />
         <Image
-          src="/assets/images/testimonials-bg-mobile.jpg"
+          src={quote.backgroundMobile}
           alt=""
           fill
           unoptimized
@@ -35,12 +40,12 @@ export default function QuotePage() {
 
       <section className="relative px-6 pt-12 pb-4 md:pt-20 md:pb-6">
         <div className="mx-auto max-w-[760px] text-center">
-          <Badge className="mb-6">Get a quote</Badge>
+          <Badge className="mb-6">{quote.badge}</Badge>
           <h1 className="mx-auto max-w-[760px] text-[42px] font-extrabold leading-[1.12] md:text-[56px]">
-            Get a clear plumbing quote today
+            {quote.title}
           </h1>
           <p className="mx-auto mt-5 max-w-[560px]">
-            Call {site.phone} or send the form — we’ll reply with a clear estimate.
+            {quote.text.replace("{phone}", settings.phone)}
           </p>
         </div>
       </section>
@@ -48,7 +53,7 @@ export default function QuotePage() {
       <section className="relative pb-20 pt-8 md:pb-28">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <QuoteForm glass />
+            <SiteQuoteForm glass />
           </div>
         </Container>
       </section>

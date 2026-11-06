@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/home";
-import { QuoteForm } from "@/components/quote-form";
+import { SiteQuoteForm } from "@/components/site-quote-form";
 import { Container } from "@/components/ui";
 import { EnvelopeIcon, PhoneIcon, PinIcon } from "@/components/icons";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { phoneHref } from "@/lib/content-defaults";
 
-export const metadata: Metadata = {
-  title: "Contact a Fairfax Plumber",
-  description:
-    "Call (571) 309-2341 or email fazaplumbing@gmail.com. Faza Service is in Northern Virginia and replies the same business day.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { contact } = await getContent();
 
-export default function ContactPage() {
+  return {
+    title: contact.seoTitle,
+    description: contact.seoDescription,
+    alternates: { canonical: "/contact" },
+  };
+}
+
+export default async function ContactPage() {
+  const { contact, settings } = await getContent();
+
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Contact our expert plumber today"
-        description="Call, email, or send a project brief. We’ll get back the same business day."
+        eyebrow={contact.eyebrow}
+        title={contact.title}
+        description={contact.description}
       />
       <section className="py-20">
         <Container>
@@ -27,30 +33,30 @@ export default function ContactPage() {
               <div className="rounded-[24px] border border-line bg-white p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <EnvelopeIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">Email</h2>
+                  <h2 className="text-[22px] font-bold">{contact.emailLabel}</h2>
                 </div>
-                <a href={`mailto:${site.email}`} className="text-lg font-medium hover:text-ink">
-                  {site.email}
+                <a href={`mailto:${settings.email}`} className="text-lg font-medium hover:text-ink">
+                  {settings.email}
                 </a>
               </div>
               <div className="rounded-[24px] border border-line bg-white p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <PhoneIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">Phone</h2>
+                  <h2 className="text-[22px] font-bold">{contact.phoneLabel}</h2>
                 </div>
-                <a href={site.phoneHref} className="text-lg font-medium hover:text-ink">
-                  {site.phone}
+                <a href={phoneHref(settings.phone)} className="text-lg font-medium hover:text-ink">
+                  {settings.phone}
                 </a>
               </div>
               <div className="rounded-[24px] border border-line bg-white p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <PinIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">Our location</h2>
+                  <h2 className="text-[22px] font-bold">{contact.locationLabel}</h2>
                 </div>
-                <address className="text-lg not-italic">{site.location}</address>
+                <address className="text-lg not-italic">{settings.location}</address>
               </div>
             </div>
-            <QuoteForm />
+            <SiteQuoteForm />
           </div>
         </Container>
       </section>

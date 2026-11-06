@@ -4,25 +4,26 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLoader } from "@/components/site-loader";
-import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { businessJsonLd, getSiteUrl } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
-const description =
-  "Fairfax plumber for drains, leaks, water heaters, faucets, and toilets. Upfront pricing before work starts. Call (571) 309-2341.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getContent();
+
+  return {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Plumber in Northern Virginia | Faza Service",
-    template: `%s | ${site.name}`,
+    default: settings.seoTitle,
+    template: `%s | ${settings.name}`,
   },
-  description,
-  applicationName: site.name,
+  description: settings.seoDescription,
+  applicationName: settings.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: site.name,
+    siteName: settings.name,
     images: [
       {
         url: "/assets/images/hero-plumber.jpg",
@@ -49,15 +50,18 @@ export const metadata: Metadata = {
     apple: "/assets/logo/apple-touch-icon.png",
     shortcut: "/favicon.ico",
   },
-};
+  };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const content = await getContent();
+
   return (
     <html lang="en" className="h-full antialiased">
       <body suppressHydrationWarning className="flex min-h-full flex-col bg-white font-sans">
-        <JsonLd data={businessJsonLd()} />
+        <JsonLd data={businessJsonLd(content)} />
         <SiteLoader />
-        <Header />
+        <Header logo={content.settings.logo} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

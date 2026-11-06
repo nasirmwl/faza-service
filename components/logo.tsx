@@ -5,12 +5,14 @@ export function Logo({
   variant = "dark",
   href = "/",
   className = "",
+  src: customSrc,
 }: {
   variant?: "dark" | "light";
   href?: string;
   className?: string;
+  src?: string;
 }) {
-  const src = variant === "light" ? "/assets/logo/logo-light.png" : "/assets/logo/logo-header.png";
+  const src = customSrc || (variant === "light" ? "/assets/logo/logo-light.png" : "/assets/logo/logo-header.png");
   const height = variant === "light" ? 72 : 64;
   const width = Math.round(height * (variant === "light" ? 871 / 537 : 128 / 43));
 

@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import { PageHero, ServicesSection } from "@/components/home";
+import { getContent } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Plumbing Services in Fairfax, VA",
-  description:
-    "Residential plumbing in Fairfax, VA: drains, water heaters, faucets, toilets, sump pumps, disposals, and valve work.",
-  alternates: { canonical: "/services" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { servicesPage } = await getContent();
 
-export default function ServicesPage() {
+  return {
+    title: servicesPage.seoTitle,
+    description: servicesPage.seoDescription,
+    alternates: { canonical: "/services" },
+  };
+}
+
+export default async function ServicesPage() {
+  const { servicesPage } = await getContent();
+
   return (
     <>
       <PageHero
-        eyebrow="Our Services"
-        title="Plumbing Services"
-        description="Residential plumbing in Fairfax, from small repairs to essential replacements."
+        eyebrow={servicesPage.eyebrow}
+        title={servicesPage.title}
+        description={servicesPage.description}
       />
       <ServicesSection hideIntro />
     </>

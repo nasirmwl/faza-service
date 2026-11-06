@@ -1,4 +1,11 @@
-import { faqs, plans, services, site } from "@/lib/site";
+import type { Content } from "@/lib/content-defaults";
+import { faqs } from "@/lib/site";
+
+const telephone = (phone: string) => `+1${phone.replace(/\D/g, "")}`;
+
+export function absoluteUrl(path: string) {
+  return path.startsWith("http") ? path : `${getSiteUrl()}${path}`;
+}
 
 export function getSiteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -19,20 +26,20 @@ const areaServed = {
   },
 };
 
-export function businessJsonLd() {
+export function businessJsonLd({ settings, services, plans }: Content) {
   const url = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
     "@type": "Plumber",
-    name: site.name,
+    name: settings.name,
     description:
       "Residential plumber in Northern Virginia for drains, leaks, water heaters, faucets, toilets, and other home plumbing.",
     url,
     image: `${url}/assets/images/hero-plumber.jpg`,
     logo: `${url}/assets/logo/logo-dark.png`,
-    telephone: "+15713092341",
-    email: site.email,
+    telephone: telephone(settings.phone),
+    email: settings.email,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Fairfax",
@@ -44,7 +51,7 @@ export function businessJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Residential plumbing services",
-      itemListElement: services.map((service) => ({
+      itemListElement: services.items.map((service) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
@@ -53,7 +60,7 @@ export function businessJsonLd() {
         },
       })),
     },
-    makesOffer: plans.map((plan) => ({
+    makesOffer: plans.items.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
       description: plan.description,
@@ -64,7 +71,7 @@ export function businessJsonLd() {
   };
 }
 
-export function serviceJsonLd(service: (typeof services)[number]) {
+export function serviceJsonLd(service: Content["services"]["items"][number], settings: Content["settings"]) {
   const url = getSiteUrl();
 
   return {
@@ -74,12 +81,12 @@ export function serviceJsonLd(service: (typeof services)[number]) {
     serviceType: service.title,
     description: service.seoDescription,
     url: `${url}/services/${service.slug}`,
-    image: `${url}${service.image}`,
+    image: absoluteUrl(service.image),
     areaServed,
     provider: {
       "@type": "Plumber",
-      name: site.name,
-      telephone: "+15713092341",
+      name: settings.name,
+      telephone: telephone(settings.phone),
       url,
     },
   };

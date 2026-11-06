@@ -3,29 +3,24 @@
 import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { Button } from "./ui";
-import { plans, services, site } from "@/lib/site";
 
-export function QuoteForm({
-  compact = false,
-  glass = false,
-}: {
+type QuoteFormProps = {
   compact?: boolean;
   glass?: boolean;
-}) {
+  quoteEmail: string;
+  services: { slug: string; title: string }[];
+  plans: { name: string; price: string; unit: string }[];
+};
+
+export function QuoteForm(props: QuoteFormProps) {
   return (
     <Suspense>
-      <QuoteFormFields compact={compact} glass={glass} />
+      <QuoteFormFields {...props} />
     </Suspense>
   );
 }
 
-function QuoteFormFields({
-  compact = false,
-  glass = false,
-}: {
-  compact?: boolean;
-  glass?: boolean;
-}) {
+function QuoteFormFields({ compact = false, glass = false, quoteEmail, services, plans }: QuoteFormProps) {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -53,7 +48,7 @@ function QuoteFormFields({
     };
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${site.quoteEmail}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${quoteEmail}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

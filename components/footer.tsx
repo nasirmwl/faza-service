@@ -2,14 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Container } from "./ui";
 import { ArrowRight } from "./icons";
-import { nav, services, site } from "@/lib/site";
+import { nav } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { phoneHref } from "@/lib/content-defaults";
 
-export function Footer() {
+export async function Footer() {
+  const { footer, services, settings } = await getContent();
+
   return (
     <footer className="relative overflow-hidden bg-[#12305f] text-white">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] overflow-hidden mask-[linear-gradient(to_bottom,transparent_0%,black_42%)] md:h-[64%]">
         <Image
-          src="/assets/images/footer-bg-mobile.png"
+          src={footer.backgroundMobile}
           alt=""
           fill
           unoptimized
@@ -17,7 +21,7 @@ export function Footer() {
           sizes="100vw"
         />
         <Image
-          src="/assets/images/footer-bg.jpg"
+          src={footer.backgroundDesktop}
           alt=""
           fill
           unoptimized
@@ -31,14 +35,14 @@ export function Footer() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent px-[38px] py-[38px] text-ink md:flex-row md:items-center">
             <div className="max-w-xl">
               <h2 className="text-[30px] font-bold leading-[1.2] md:text-[36px]">
-                Need a Plumber?
+                {footer.title}
               </h2>
               <p className="mt-3 text-lg leading-[1.5] text-ink/80">
-                Get reliable plumbing service for your home today.
+                {footer.text}
               </p>
             </div>
             <Button href="/quote" arrow>
-              Get a Quote
+              {footer.button}
             </Button>
           </div>
         </Container>
@@ -47,7 +51,7 @@ export function Footer() {
       <Container className="relative z-10 pt-28 pb-10">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.2fr_1fr]">
           <div>
-            <p className="mb-4 text-lg font-bold">Menu</p>
+            <p className="mb-4 text-lg font-bold">{footer.menuTitle}</p>
             <div className="grid gap-y-3">
               {nav.map((item) => (
                 <Link
@@ -61,9 +65,9 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <p className="mb-4 text-lg font-bold">Plumbing services</p>
+            <p className="mb-4 text-lg font-bold">{footer.servicesTitle}</p>
             <div className="grid gap-y-3 sm:grid-cols-2 sm:gap-x-8">
-              {services.map((service) => (
+              {services.items.map((service) => (
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
@@ -75,22 +79,22 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <p className="mb-4 text-lg font-bold">Contact Info</p>
-            <p className="mb-1 text-white/70">Email</p>
-            <a href={`mailto:${site.email}`} className="mb-5 block text-lg font-bold hover:text-accent">
-              {site.email}
+            <p className="mb-4 text-lg font-bold">{footer.contactTitle}</p>
+            <p className="mb-1 text-white/70">{footer.emailLabel}</p>
+            <a href={`mailto:${settings.email}`} className="mb-5 block text-lg font-bold hover:text-accent">
+              {settings.email}
             </a>
-            <p className="mb-1 text-white/70">Phone</p>
-            <a href={site.phoneHref} className="mb-5 block text-lg font-bold hover:text-accent">
-              {site.phone}
+            <p className="mb-1 text-white/70">{footer.phoneLabel}</p>
+            <a href={phoneHref(settings.phone)} className="mb-5 block text-lg font-bold hover:text-accent">
+              {settings.phone}
             </a>
-            <p className="mb-1 text-white/70">Our location</p>
-            <address className="text-lg font-bold not-italic">{site.location}</address>
+            <p className="mb-1 text-white/70">{footer.locationLabel}</p>
+            <address className="text-lg font-bold not-italic">{settings.location}</address>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/60 md:flex-row md:items-center">
-          <p>Copyright © {new Date().getFullYear()} Faza Service | All Rights Reserved</p>
+          <p>Copyright © {new Date().getFullYear()} {footer.copyright}</p>
           <Link href="/contact" className="inline-flex items-center gap-2 font-medium text-white hover:text-accent">
             Contact us <ArrowRight className="h-4 w-4" />
           </Link>

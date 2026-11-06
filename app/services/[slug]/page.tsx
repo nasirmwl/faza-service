@@ -3,14 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Container } from "@/components/ui";
-import { QuoteForm } from "@/components/quote-form";
+import { SiteQuoteForm } from "@/components/site-quote-form";
 import { JsonLd } from "@/components/json-ld";
-import { services, site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/home";
 
-export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+export async function generateStaticParams() {
+  const { services } = await getContent();
+  return services.items.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
+  const { services } = await getContent();
+  const service = services.items.find((item) => item.slug === slug);
   if (!service) {
     return { title: "Service" };
   }
@@ -37,16 +39,17 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
+  const { services, servicesPage, settings } = await getContent();
+  const service = services.items.find((item) => item.slug === slug);
   if (!service) notFound();
 
-  const others = services.filter((item) => item.slug !== slug).slice(0, 3);
+  const others = services.items.filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
     <>
       <JsonLd
         data={[
-          serviceJsonLd(service),
+          serviceJsonLd(service, settings),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Plumbing services", path: "/services" },
@@ -54,7 +57,7 @@ export default async function ServiceDetailPage({
           ]),
         ]}
       />
-      <PageHero eyebrow="Fairfax plumbing" title={service.title} description={service.excerpt} />
+      <PageHero eyebrow={servicesPage.detailEyebrow} title={service.title} description={service.excerpt} />
       <section className="py-20">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
@@ -89,7 +92,7 @@ export default async function ServiceDetailPage({
                 <div className="flex h-[88px] w-[88px] items-center justify-center rounded-3xl bg-ice">
                   <img src={service.icon} alt="" className="h-12 w-12" />
                 </div>
-                <h2 className="text-[32px] font-extrabold">What this visit covers</h2>
+                <h2 className="text-[32px] font-extrabold">{servicesPage.detailHeading}</h2>
               </div>
               <p className="mb-6 text-lg">{service.description}</p>
               <p className="mb-6">{service.localNote}</p>
@@ -99,15 +102,13 @@ export default async function ServiceDetailPage({
                 ))}
               </ul>
               <p className="mb-10">
-                Every visit in {site.location} includes a walkthrough, a clear
-                quote, and a tidy finish. If the job grows, we tell you before
-                we start extra work.
+                {servicesPage.detailClosing.replace("{location}", settings.location)}
               </p>
               <Button href="/quote" arrow>
-                Get a quote
+                {servicesPage.detailButton}
               </Button>
             </div>
-            <QuoteForm compact />
+            <SiteQuoteForm compact />
           </div>
           <div className="mt-20 grid gap-7 sm:grid-cols-3">
             {others.map((item) => (

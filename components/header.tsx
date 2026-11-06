@@ -11,7 +11,7 @@ import {
 } from "./icons";
 import { nav } from "@/lib/site";
 
-export function Header() {
+export function Header({ logo }: { logo?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,7 +57,7 @@ export function Header() {
     >
       <Container>
         <div className="grid grid-cols-[3rem_1fr_3rem] items-center py-4 lg:flex lg:justify-between">
-          <Logo className="col-start-2 justify-self-center lg:justify-self-start" />
+          <Logo src={logo} className="col-start-2 justify-self-center lg:justify-self-start" />
           <nav className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => (
               <Link

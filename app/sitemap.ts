@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { services } from "@/lib/site";
-import { getSiteUrl } from "@/lib/seo";
+import { getContent } from "@/lib/content";
+import { absoluteUrl, getSiteUrl } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
+  const { services } = await getContent();
 
   const staticPaths = ["", "/about", "/services", "/contact", "/quote"];
 
@@ -11,9 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPaths.map((path) => ({
       url: path ? `${siteUrl}${path}` : siteUrl,
     })),
-    ...services.map((service) => ({
+    ...services.items.map((service) => ({
       url: `${siteUrl}/services/${service.slug}`,
-      images: [`${siteUrl}${service.image}`],
+      images: [absoluteUrl(service.image)],
     })),
   ];
 }
