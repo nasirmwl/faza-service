@@ -14,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Plumber in Fairfax, VA | Faza Service",
+    default: "Plumber in Northern Virginia | Faza Service",
     template: `%s | ${site.name}`,
   },
   description,

@@ -43,7 +43,7 @@ const buttonStyles: Record<ButtonVariant, string> = {
 
 const sizeStyles: Record<ButtonSize, string> = {
   md: "px-[38px] py-[26px] text-lg",
-  sm: "px-6 py-[18px] text-base",
+  sm: "px-4 py-2.5 text-sm",
 };
 
 export function Button({

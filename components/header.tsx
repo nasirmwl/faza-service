@@ -63,7 +63,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-lg font-medium transition-colors hover:text-accent ${
+                className={`text-lg font-bold transition-colors hover:text-accent ${
                   pathname === item.href ? "text-accent" : "text-ink"
                 }`}
               >
@@ -95,7 +95,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-paper"
+                className="rounded-xl px-3 py-3 text-lg font-bold text-ink hover:bg-paper"
               >
                 {item.label}
               </Link>

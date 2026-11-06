@@ -10,7 +10,7 @@ export function Logo({
   href?: string;
   className?: string;
 }) {
-  const src = variant === "light" ? "/assets/logo/logo-light.png" : "/assets/logo/logo-header-clear.png";
+  const src = variant === "light" ? "/assets/logo/logo-light.png" : "/assets/logo/logo-header.png";
   const height = variant === "light" ? 72 : 64;
   const width = Math.round(height * (variant === "light" ? 871 / 537 : 128 / 43));
 
@@ -24,7 +24,7 @@ export function Logo({
         className={
           variant === "light"
             ? "h-[72px] w-auto"
-            : "h-auto max-h-16 w-auto max-w-full"
+            : "h-[52px] w-auto lg:h-16"
         }
         priority
       />

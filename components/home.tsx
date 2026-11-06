@@ -7,7 +7,7 @@ import {
   HeadsetIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { plans, services, site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -389,92 +389,9 @@ export function HomeTrustBar() {
   );
 }
 
-export function PricingSection({ hideIntro = false }: { hideIntro?: boolean }) {
-  return (
-    <section id="pricing" className="bg-paper pt-12 pb-20 lg:pt-14 lg:pb-[120px]">
-      <Container>
-        {hideIntro ? null : (
-          <div className="mx-auto mb-16 max-w-[640px] text-center">
-            <p className="mb-4 text-lg font-bold text-navy">Pricing</p>
-            <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
-              Clear pricing for common plumbing services
-            </h2>
-            <p>
-              Straightforward rates for diagnosis, maintenance, and drain
-              cleaning. Additional repairs are quoted before work begins.
-            </p>
-          </div>
-        )}
-        <div className="grid items-stretch gap-7 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <article
-              key={plan.name}
-              className={`flex h-full flex-col rounded-[24px] p-8 md:p-10 ${
-                plan.featured
-                  ? "bg-accent text-navy shadow-[0_16px_40px_rgba(255,206,81,0.28)] lg:-translate-y-4"
-                  : "border border-line bg-white"
-              }`}
-            >
-              {plan.featured ? (
-                <span className="mb-5 inline-flex w-fit rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white">
-                  Most popular
-                </span>
-              ) : (
-                <span className="mb-5 inline-flex w-fit rounded-xl bg-ice px-4 py-2 text-sm font-bold text-navy">
-                  Package
-                </span>
-              )}
-              <h3 className="mb-2 text-[26px] font-extrabold">{plan.name}</h3>
-              <p className={plan.featured ? "mb-7 text-navy/75" : "mb-7"}>{plan.description}</p>
-              <div className="mb-8 flex items-end gap-1">
-                <span className="text-[18px] font-bold">$</span>
-                <span className="text-[56px] font-extrabold leading-none">{plan.price}</span>
-                {plan.unit ? (
-                  <span className={`mb-2 ml-1 text-base font-medium ${plan.featured ? "text-navy/70" : "text-muted"}`}>
-                    {plan.unit}
-                  </span>
-                ) : null}
-              </div>
-              {plan.features.length > 0 ? (
-              <ul className="mb-10 flex flex-1 flex-col gap-3.5">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                        plan.featured ? "bg-navy text-accent" : "bg-ice text-navy"
-                      }`}
-                    >
-                      <CheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    <span className={plan.featured ? "font-medium text-navy" : ""}>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              ) : (
-                <div className="mb-10 flex-1" />
-              )}
-              <Button
-                href={`/quote?plan=${encodeURIComponent(plan.name)}`}
-                variant={plan.featured ? "black" : "primary"}
-                arrow
-                className="w-full"
-              >
-                Choose {plan.name}
-              </Button>
-            </article>
-          ))}
-        </div>
-        <p className="mt-10 text-center text-[15px] text-muted">
-          Parts and additional repairs are quoted separately before work begins.
-        </p>
-      </Container>
-    </section>
-  );
-}
-
 export function BudgetCta() {
   return (
-    <section className="bg-paper pb-20 lg:pb-[80px]">
+    <section className="bg-paper py-20 lg:py-[80px]">
       <Container className="max-w-[1395px] max-[390px]:px-4">
         <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-[#12305f] px-4 py-8 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[52%]">

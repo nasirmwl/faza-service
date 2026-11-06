@@ -112,7 +112,7 @@ export const services = [
       "Kitchen drain, bathroom, and toilet clogs",
       "Flow restored and explained before we leave",
     ],
-    image: "/assets/services/drain-cleaning.jpg",
+    image: "/assets/services/garbage-disposal.jpg",
     icon: "/assets/icons/garbage-disposal.svg",
   },
   {
@@ -228,7 +228,7 @@ export const services = [
       "Installation and connection of the new unit",
       "A drain check at the kitchen sink",
     ],
-    image: "/assets/services/garbage-disposal.jpg",
+    image: "/assets/services/garbage-disposal-unit.jpg",
     icon: "/assets/icons/garbage-disposal.svg",
   },
 ];
