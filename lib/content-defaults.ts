@@ -16,14 +16,14 @@ export const defaults = {
     highlights: site.contactStripHighlights,
     seoTitle: "Plumber in Northern Virginia | Faza Service",
     seoDescription:
-      "Fairfax plumber for drains, leaks, water heaters, faucets, and toilets. Upfront pricing before work starts. Call (571) 309-2341.",
+      "Fairfax plumber for drains, leaks, water heaters, faucets, and toilets. Free estimates before work starts. Call (571) 309-2341.",
   },
   home: {
     hero: {
-      badge: "Limited time — new customers",
+      badge: "Free estimates",
       title: "Your Trusted Local Plumbing Company in Northern Virginia",
-      subtitle: "Quality plumbing for Northern Virginia homes. Fair prices. Work you can trust.",
-      promo: "40% OFF Your First Service Call — Up to $100 off. New customers only.",
+      subtitle: "Quality plumbing for Northern Virginia homes. Careful work you can trust.",
+      promo: "Tell us what you need. We’ll send a free estimate before any work starts.",
       primaryButton: "Get a quote",
       secondaryButton: "More about us",
       imageDesktop: "/assets/images/hero-cover.jpg",
@@ -40,7 +40,7 @@ export const defaults = {
     about: {
       label: "About",
       title: "Your Trusted Local Plumbing Company in Northern Virginia",
-      tagline: "Reliable plumbing. Honest pricing. Service you can trust.",
+      tagline: "Reliable plumbing. Clear estimates. Service you can trust.",
       paragraph1:
         "At Faza Service, we’re proud to serve Northern Virginia with dependable plumbing solutions, quality workmanship, and the personal care of a local, family-owned business.",
       paragraph2: "We treat every home with respect and every customer like a neighbor.",
@@ -62,7 +62,7 @@ export const defaults = {
         {
           icon: "/assets/icons/trained-team.svg",
           title: "Honest & Fair",
-          text: "Upfront pricing with no unnecessary surprises.",
+          text: "A clear estimate before we start, with no surprises.",
         },
         {
           icon: "/assets/icons/quality-work.svg",
@@ -80,13 +80,13 @@ export const defaults = {
     },
     trustBar: [
       { value: "Decade", label: "Rooted in local homes" },
-      { value: "40%", label: "Off your first service call" },
+      { value: "Free", label: "Estimate before any work" },
       { value: "9", label: "Specialty plumbing services" },
-      { value: "Clear", label: "Upfront pricing before we start" },
+      { value: "Same day", label: "Reply on business days" },
     ],
     quoteBanner: {
       title: "Get a clear quote for your plumbing job today",
-      text: "Up to $100 off · New customers only. Tell us what you need — we'll respond with upfront pricing before any work starts.",
+      text: "Tell us what you need — we’ll reply with a free estimate before any work starts.",
       button: "Get a quote",
       reachTitle: "Reach us directly",
       callLabel: "Call us",
@@ -97,11 +97,11 @@ export const defaults = {
   about: {
     seoTitle: "About Our Fairfax Plumber",
     seoDescription:
-      "Faza Service is a Northern Virginia plumber focused on honest pricing, clear communication, and careful work in your home.",
+      "Faza Service is a Northern Virginia plumber focused on clear estimates, clear communication, and careful work in your home.",
     eyebrow: "About us",
     title: "Local Service. Personal Care.",
     description:
-      "Faza Service is a Fairfax plumber here for reliable work, honest pricing, and attention to every detail.",
+      "Faza Service is a Fairfax plumber here for reliable work, clear estimates, and attention to every detail.",
     tagline: "Your home deserves quality work.",
     ctaTitle: "Ready when you are",
     ctaText: "Tell us what needs fixing. We’ll inspect, quote, and schedule a visit that fits your week.",
@@ -169,7 +169,7 @@ export const sectionLabels: Record<SectionKey, string> = {
   about: "About page",
   servicesPage: "Services page",
   services: "Services list",
-  plans: "Plans & prices",
+  plans: "Service plans",
   contact: "Contact page",
   quote: "Quote page",
   footer: "Footer",

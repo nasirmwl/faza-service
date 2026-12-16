@@ -122,10 +122,13 @@ function QuoteFormFields({ compact = false, glass = false, quoteEmail, services,
             <option value="">Custom quote</option>
             {plans.map((plan) => (
               <option key={plan.name} value={plan.name}>
-                {plan.name} — ${plan.price} {plan.unit}
+                {plan.name}
               </option>
             ))}
           </select>
+          <span className="mt-2 block text-sm leading-snug text-muted">
+            We’ll confirm the estimate with you before any work starts.
+          </span>
         </label>
       </div>
       <label className="mt-5 block">

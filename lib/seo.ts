@@ -47,7 +47,6 @@ export function businessJsonLd({ settings, services, plans }: Content) {
       addressCountry: "US",
     },
     areaServed,
-    priceRange: "$$",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Residential plumbing services",
@@ -64,8 +63,6 @@ export function businessJsonLd({ settings, services, plans }: Content) {
       "@type": "Offer",
       name: plan.name,
       description: plan.description,
-      price: plan.price,
-      priceCurrency: "USD",
       url: `${url}/quote`,
     })),
   };

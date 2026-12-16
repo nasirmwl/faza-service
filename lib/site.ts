@@ -8,12 +8,12 @@ export const site = {
   location: "Northern Virginia",
   quoteEmail: "fazaplumbing@gmail.com",
   contactStripPromo: {
-    eyebrow: "New customer offer",
-    title: "40% OFF your first service call",
-    detail: "Up to $100 off · New customers only",
+    eyebrow: "Free estimate",
+    title: "A clear quote before we start",
+    detail: "Every home is different. Call or send the form and we’ll reply before any work begins.",
   },
   contactStripHighlights: [
-    "Upfront pricing before we start",
+    "A clear estimate before we start",
     "A decade rooted in local homes",
     "Drains, leaks, water heaters & more",
   ],
@@ -29,7 +29,7 @@ export const nav = [
 export const plans = [
   {
     name: "Service Call",
-    price: "39",
+    price: "",
     unit: "",
     description:
       "Professional diagnosis of your plumbing issue. We identify the problem and explain your repair options.",
@@ -38,7 +38,7 @@ export const plans = [
   },
   {
     name: "Seasonal Maintenance",
-    price: "149",
+    price: "",
     unit: "",
     description:
       "Water heater maintenance, seasonal plumbing checks, and winterizing services to help protect your home.",
@@ -47,7 +47,7 @@ export const plans = [
   },
   {
     name: "Drain Cleaning",
-    price: "249",
+    price: "",
     unit: "",
     description:
       "Professional drain cleaning for clogged or slow drains and common drainage issues.",
@@ -124,7 +124,7 @@ export const services = [
     description:
       "We test home water pressure, install pressure reducing valves when it is too high, and install booster pumps when it is too low.",
     seoDescription:
-      "Water pressure testing, PRV installation, and booster pump installation in Fairfax, VA. Faza Service sets the pressure and explains the price first.",
+      "Water pressure testing, PRV installation, and booster pump installation in Fairfax, VA. Faza Service sets the pressure and confirms the plan first.",
     localNote:
       "Banging pipes, weak showers, and fixtures that wear out early often come from pressure that is too high or too low. We test it, then install a pressure reducing valve or a booster pump as the reading requires.",
     includes: [
@@ -162,7 +162,7 @@ export const services = [
     description:
       "We install water filtration and softener systems so the water at the tap is cleaner and pipes pick up less scale.",
     seoDescription:
-      "Water filtration and softener installation in Fairfax, VA. Faza Service installs the system and explains the price before work starts.",
+      "Water filtration and softener installation in Fairfax, VA. Faza Service installs the system and confirms the plan before work starts.",
     localNote:
       "Hard water and sediment show up as scale on fixtures and cloudy water at the tap. We install a filter or softener and check that the system is running before we leave.",
     includes: [
@@ -181,7 +181,7 @@ export const services = [
     description:
       "We repair water heaters when the unit can be saved, and replace or install a new one when it cannot, including the plumbing connections the job needs.",
     seoDescription:
-      "Water heater repair, replacement, and installation in Fairfax, VA. Faza Service explains the price before any work starts.",
+      "Water heater repair, replacement, and installation in Fairfax, VA. Faza Service confirms the plan before any work starts.",
     localNote:
       "No hot water, rusty water, or a heater at the end of its life are the usual reasons Fairfax homeowners call. We repair the unit when that will last, or replace it and make the plumbing connections the install needs.",
     includes: [
@@ -242,7 +242,7 @@ export const faqs = [
   {
     question: "How does plumbing pricing work?",
     answer:
-      "A service call for diagnosis is $39. Seasonal maintenance is $149. Drain cleaning is $249. Parts and any additional repairs are quoted before work begins, so you see the price before we start.",
+      "Every home is different, so we don’t list set prices. We look at the job and send a clear estimate before any work begins. Parts and extra repairs are confirmed with you first.",
   },
   {
     question: "What plumbing work do you do?",
@@ -250,9 +250,9 @@ export const faqs = [
       "We replace faucets and fixtures, repair and install water heaters, install garbage disposals, rebuild and replace toilets, repair and install sump pumps, clear main line and fixture clogs, test water pressure and install PRVs and booster pumps, replace main shut-off valves and hose bibs, and install water filtration and softeners.",
   },
   {
-    question: "Is there a discount for new customers?",
+    question: "Will I know the cost before work starts?",
     answer:
-      "New customers can get 40% off the first service call, up to $100 off.",
+      "Yes. We confirm the estimate with you before any work begins. If the job grows, we tell you before we start extra work.",
   },
   {
     question: "How do I request a plumbing quote?",
