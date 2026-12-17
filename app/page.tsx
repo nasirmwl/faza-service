@@ -8,6 +8,7 @@ import {
   ServicesSection,
   WhyUsSection,
 } from "@/components/home";
+import { GoogleReviews } from "@/components/google-reviews";
 import { JsonLd } from "@/components/json-ld";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { faqJsonLd } from "@/lib/seo";
@@ -29,6 +30,9 @@ export default function Home() {
       </RevealOnScroll>
       <RevealOnScroll>
         <AboutSection />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <GoogleReviews />
       </RevealOnScroll>
       <RevealOnScroll>
         <ServiceAreaSection />
