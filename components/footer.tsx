@@ -37,17 +37,17 @@ export async function Footer() {
               <h2 className="text-[30px] font-bold leading-[1.2] md:text-[36px]">
                 {footer.title}
               </h2>
-              <p className="mt-3 text-lg leading-[1.5] text-ink/80">
+              <p className="mt-3 text-lg leading-[1.5] !text-[#04102a]">
                 {footer.text}
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href="/quote" arrow>
+              <Button href="/quote" arrow className="!border-[#102445] !bg-[#102445] !text-white">
                 {footer.button}
               </Button>
               <a
                 href={phoneHref(settings.phone)}
-                className="inline-flex items-center justify-center rounded-xl border border-navy px-[38px] py-[26px] text-lg font-bold leading-none text-navy"
+                className="inline-flex items-center justify-center rounded-xl border border-[#102445] bg-[#102445] px-[38px] py-[26px] text-lg font-bold leading-none !text-white"
               >
                 Call {settings.phone}
               </a>

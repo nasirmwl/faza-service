@@ -29,7 +29,7 @@ export default async function ServiceAreaPage() {
             {serviceAreas.map((area) => (
               <li
                 key={area}
-                className="rounded-2xl border border-[#e6b43d] bg-accent px-5 py-4 text-lg font-bold text-ink"
+                className="rounded-2xl border border-[#e6b43d] bg-accent px-5 py-4 text-lg font-bold !text-[#04102a]"
               >
                 {area}, VA
               </li>

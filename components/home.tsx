@@ -50,7 +50,7 @@ export async function Hero() {
                 className="hero-load-item mb-4 hidden sm:mb-5 sm:block"
                 style={{ ["--hero-delay" as string]: "40ms" }}
               >
-                <Badge className="!border !border-accent/60 !bg-accent !px-4 !py-2.5 !text-sm !text-navy shadow-[0_8px_24px_rgba(255,206,81,0.4)] sm:!px-5 sm:!py-3 sm:!text-base">
+                <Badge className="!border !border-accent/60 !bg-accent !px-4 !py-2.5 !text-sm !text-[#04102a] shadow-[0_8px_24px_rgba(255,206,81,0.4)] sm:!px-5 sm:!py-3 sm:!text-base">
                   {hero.badge}
                 </Badge>
               </div>
@@ -86,7 +86,7 @@ export async function Hero() {
                 <Button
                   href="/about"
                   variant="secondary"
-                  className="w-full !border-white !px-6 !py-[18px] !text-base !text-white hover:!border-accent hover:!bg-accent hover:!text-navy sm:w-auto sm:!px-[38px] sm:!py-[26px] sm:!text-lg lg:!border-ink lg:!text-ink lg:hover:!border-navy lg:hover:!bg-navy lg:hover:!text-white"
+                  className="w-full !border-white !px-6 !py-[18px] !text-base !text-white hover:!border-accent hover:!bg-accent hover:!text-[#04102a] sm:w-auto sm:!px-[38px] sm:!py-[26px] sm:!text-lg lg:!border-ink lg:!text-ink lg:hover:!border-navy lg:hover:!bg-navy lg:hover:!text-white"
                 >
                   {hero.secondaryButton}
                 </Button>
@@ -104,7 +104,7 @@ export async function Hero() {
                 <HeadsetIcon className="h-6 w-6 text-accent" />
               </span>
               <div className="min-w-0">
-                <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide !text-navy md:text-xs">
+                <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide !text-[#04102a] md:text-xs">
                   {contactStrip.eyebrow}
                 </p>
                 <h2 className="text-lg font-bold leading-none !text-ink md:text-xl">
@@ -139,10 +139,10 @@ export async function Hero() {
                     <Icon className="h-4 w-4 text-accent transition group-hover:text-white" />
                   </span>
                   <span className="min-w-0">
-                    <span className="mb-1 block text-[11px] font-bold uppercase leading-none tracking-wide !text-navy">
+                    <span className="mb-1 block text-[11px] font-bold uppercase leading-none tracking-wide !text-[#04102a]">
                       {label}
                     </span>
-                    <span className="block truncate text-sm font-semibold leading-tight !text-ink group-hover:!text-navy">
+                    <span className="block truncate text-sm font-semibold leading-tight !text-ink group-hover:!text-[#04102a]">
                       {value}
                     </span>
                   </span>
@@ -153,7 +153,7 @@ export async function Hero() {
 
           <div className="flex flex-col justify-start border-b border-line bg-ice p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
             {settings.promoTitle ? (
-              <p className="mb-2 max-w-[22rem] text-xl font-extrabold leading-tight !text-navy md:text-[22px] lg:text-2xl">
+              <p className="mb-2 max-w-[22rem] text-xl font-extrabold leading-tight !text-[#04102a] md:text-[22px] lg:text-2xl">
                 {settings.promoTitle}
               </p>
             ) : null}
@@ -178,7 +178,7 @@ export async function Hero() {
           </div>
 
           <div className="flex h-full flex-col items-center justify-center bg-accent p-6 text-center sm:p-8 lg:p-10">
-            <h2 className="mb-5 max-w-[340px] text-[28px] font-extrabold leading-[1.2] text-navy md:mb-6 md:max-w-[380px] md:text-[34px] lg:text-[38px]">
+            <h2 className="mb-5 max-w-[340px] text-[28px] font-extrabold leading-[1.2] !text-[#04102a] md:mb-6 md:max-w-[380px] md:text-[34px] lg:text-[38px]">
               {contactStrip.callToAction}
             </h2>
             <Button href="/quote" variant="black" arrow size="md">
@@ -218,7 +218,7 @@ export async function AboutSection() {
               {(about.points ?? []).map((point) => (
                 <li
                   key={point}
-                  className="rounded-full bg-ice px-4 py-2 text-sm font-bold text-navy"
+                  className="rounded-full bg-accent px-4 py-2 text-sm font-bold !text-[#04102a]"
                 >
                   {point}
                 </li>
@@ -251,7 +251,7 @@ export async function WhyUsSection() {
       <Container>
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-14 xl:gap-16">
           <p className="text-lg font-bold text-accent lg:hidden">{whyUs.label}</p>
-          <div className="relative min-h-[280px] overflow-hidden rounded-[24px] border border-white sm:min-h-[360px] lg:order-2 lg:h-full lg:min-h-[300px]">
+          <div className="relative min-h-[280px] overflow-hidden rounded-[24px] border border-accent sm:min-h-[360px] lg:order-2 lg:h-full lg:min-h-[300px]">
             <Image
               src={whyUs.image}
               alt={whyUs.imageAlt}
@@ -268,7 +268,7 @@ export async function WhyUsSection() {
             <div className="mb-8 space-y-7 lg:mb-10 lg:space-y-8">
               {whyUs.items.map((item) => (
                 <div key={item.title} className="flex items-start gap-4 sm:gap-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ice">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-accent bg-accent">
                     <img
                       src={item.icon}
                       alt=""
@@ -328,9 +328,9 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
                 <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(22,28,36,0.08)] sm:h-[100px] sm:w-[100px] sm:rounded-3xl">
                   <img src={service.icon} alt="" className="h-8 w-8 sm:h-14 sm:w-14" />
                 </div>
-                <h3 className="mb-1 text-sm font-bold leading-tight !text-navy sm:text-2xl">{service.title}</h3>
-                <p className="mb-3 text-xs leading-snug !text-navy sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
-                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold !text-navy sm:gap-2 sm:text-base">
+                <h3 className="mb-1 text-sm font-bold leading-tight !text-[#04102a] sm:text-2xl">{service.title}</h3>
+                <p className="mb-3 text-xs leading-snug !text-[#04102a] sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
+                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold !text-[#04102a] sm:gap-2 sm:text-base">
                   {intro.learnMore}
                   <span aria-hidden className="text-base leading-none sm:text-xl">
                     →
@@ -488,7 +488,7 @@ export function ServiceAreaSection() {
           {serviceAreas.map((area) => (
             <li
               key={area}
-              className="rounded-2xl border border-[#e6b43d] bg-accent px-4 py-3 text-center text-base font-bold text-ink"
+              className="rounded-2xl border border-[#e6b43d] bg-accent px-4 py-3 text-center text-base font-bold !text-[#04102a]"
             >
               {area}
             </li>
@@ -520,15 +520,15 @@ export function HomeFaq() {
               key={item.question}
               className="group rounded-2xl border border-[#e6b43d] bg-accent px-5 py-4 open:bg-accent open:shadow-[0_8px_24px_rgba(26,56,106,0.06)]"
             >
-              <summary className="cursor-pointer list-none text-lg font-bold !text-navy marker:content-none [&::-webkit-details-marker]:hidden">
+              <summary className="cursor-pointer list-none text-lg font-bold !text-[#04102a] marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
                   {item.question}
-                  <span aria-hidden className="!text-navy transition group-open:rotate-45">
+                  <span aria-hidden className="!text-[#04102a] transition group-open:rotate-45">
                     +
                   </span>
                 </span>
               </summary>
-              <p className="pt-3 text-[15px] leading-relaxed !text-navy">{item.answer}</p>
+              <p className="pt-3 text-[15px] leading-relaxed !text-[#04102a]">{item.answer}</p>
             </details>
           ))}
         </div>
@@ -567,7 +567,7 @@ export function PageHero({
             {points.map((point) => (
               <li
                 key={point}
-                className="rounded-full bg-white px-4 py-2 text-sm font-bold text-navy"
+                className="rounded-full bg-accent px-4 py-2 text-sm font-bold !text-[#04102a]"
               >
                 {point}
               </li>

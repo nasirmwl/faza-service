@@ -71,9 +71,12 @@ h6 {
 
 .bg-white,
 .bg-paper,
-.bg-ice,
-.bg-accent {
+.bg-ice {
   color: var(--color-muted);
+}
+
+.bg-accent {
+  color: #04102a;
 }
 
 .bg-white :is(h1, h2, h3, h4, h5, h6),
@@ -82,8 +85,9 @@ h6 {
   color: var(--color-ink);
 }
 
-.bg-accent :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--color-navy);
+.bg-accent :is(h1, h2, h3, h4, h5, h6, p, li, span, summary, address),
+.bg-accent a:not([class*="bg-navy"]):not([class*="text-white"]) {
+  color: #04102a !important;
 }
 
 input,
