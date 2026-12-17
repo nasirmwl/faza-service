@@ -26,6 +26,29 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Communities the company visits. These are service areas, not office locations.
+export const serviceAreas = [
+  "Fairfax",
+  "Fair Lakes",
+  "Chantilly",
+  "Centreville",
+  "Herndon",
+  "Reston",
+  "Vienna",
+  "Burke",
+  "Annandale",
+  "Falls Church",
+  "Oakton",
+  "Ashburn",
+  "Manassas",
+  "Sterling",
+  "Arlington",
+  "Great Falls",
+  "Clifton",
+  "Woodbridge",
+  "South Riding",
+];
+
 export const plans = [
   {
     name: "Service Call",
@@ -59,13 +82,13 @@ export const plans = [
 export const services = [
   {
     slug: "toilet-rebuild-replacement",
-    title: "Toilet Services",
-    seoTitle: "Toilet Services in Fairfax, VA",
-    excerpt: "Toilet rebuild and replacement.",
+    title: "Toilet Repair",
+    seoTitle: "Toilet Repair and Replacement in Fairfax, VA",
+    excerpt: "Running toilets, weak flushes, and full replacement.",
     description:
       "We rebuild toilets with quality parts or replace the full unit, including supply lines and seals, so your bathroom works reliably again.",
     seoDescription:
-      "Toilet repair and replacement in Fairfax, VA. Faza Service rebuilds worn parts or installs a new toilet, including supply lines and seals.",
+      "Toilet repair in Fairfax, VA for running toilets, weak flushes, and leaks at the base. Faza Service rebuilds the parts or replaces the toilet.",
     localNote:
       "Running toilets, weak flushes, and leaks at the base are common in Fairfax bathrooms. We rebuild the working parts when that will last, or replace the toilet when it will not.",
     includes: [
@@ -78,13 +101,13 @@ export const services = [
   },
   {
     slug: "sump-pump-installation",
-    title: "Sump Pump Services",
-    seoTitle: "Sump Pump Services in Fairfax, VA",
-    excerpt: "Sump pump repair and installation.",
+    title: "Sump Pump Repair",
+    seoTitle: "Sump Pump Repair in Fairfax, VA",
+    excerpt: "Sump pump repair and installation for wet basements.",
     description:
       "We repair sump pumps that have stopped doing their job, and install new ones with discharge routing that helps keep your lower level dry.",
     seoDescription:
-      "Sump pump repair and installation in Fairfax, VA. Faza Service fixes a failed pump or installs a new one so basements and crawl spaces stay dry.",
+      "Sump pump repair and installation in Fairfax, VA. Faza Service fixes a failed pump or installs a new one so basements stay dry.",
     localNote:
       "Heavy rain shows up fast in lower levels. We repair the pump when it can be saved, or install a new one and route the discharge so water has a path out.",
     includes: [
@@ -97,14 +120,13 @@ export const services = [
   },
   {
     slug: "drain-cleaning",
-    title: "Clog Services",
-    seoTitle: "Clog Removal in Fairfax, VA",
-    excerpt:
-      "Main line clogs, kitchen drain, bathroom, and toilet clog removal.",
+    title: "Drain Cleaning",
+    seoTitle: "Drain Cleaning in Fairfax, VA",
+    excerpt: "Clogged sinks, tubs, toilets, and main line drains.",
     description:
       "We clear main line clogs and remove clogs from kitchen drains, bathrooms, and toilets so water moves again.",
     seoDescription:
-      "Clog removal in Fairfax, VA for main lines, kitchen drains, bathrooms, and toilets. Faza Service finds the clog and restores flow.",
+      "Drain cleaning in Fairfax, VA for clogged kitchen sinks, bathroom drains, toilets, and main lines. Faza Service clears the clog and restores flow.",
     localNote:
       "A sink that fills while you wash dishes, a tub that will not empty, or a toilet that will not flush usually needs more than a store plunger. We clear the clog and tell you what caused the backup.",
     includes: [
@@ -117,14 +139,13 @@ export const services = [
   },
   {
     slug: "prv-installation",
-    title: "Pressure Services",
-    seoTitle: "Pressure Services in Fairfax, VA",
-    excerpt:
-      "Pressure testing, PRV installation, and booster pump installation.",
+    title: "Water Pressure Repair",
+    seoTitle: "PRV Installation in Fairfax, VA",
+    excerpt: "Low water pressure, PRV installation, and booster pumps.",
     description:
       "We test home water pressure, install pressure reducing valves when it is too high, and install booster pumps when it is too low.",
     seoDescription:
-      "Water pressure testing, PRV installation, and booster pump installation in Fairfax, VA. Faza Service sets the pressure and confirms the plan first.",
+      "Low water pressure repair in Fairfax, VA. Faza Service tests the pressure, then installs a PRV or booster pump and confirms the plan first.",
     localNote:
       "Banging pipes, weak showers, and fixtures that wear out early often come from pressure that is too high or too low. We test it, then install a pressure reducing valve or a booster pump as the reading requires.",
     includes: [
@@ -137,13 +158,13 @@ export const services = [
   },
   {
     slug: "main-shut-off-valve-replacement",
-    title: "Valve Replacement",
-    seoTitle: "Valve Replacement in Fairfax, VA",
-    excerpt: "Main shut-off valve and hose bib replacement.",
+    title: "Shut-Off Valve Replacement",
+    seoTitle: "Main Shut-Off Valve Replacement in Fairfax, VA",
+    excerpt: "Main water shut-off valve and hose bib replacement.",
     description:
       "We replace failing main shut-off valves and worn hose bibs so you can stop the water when you need to and outdoor spigots stop leaking.",
     seoDescription:
-      "Main shut-off valve and hose bib replacement in Fairfax, VA. Faza Service replaces stuck valves and leaking outdoor spigots.",
+      "Main shut-off valve replacement in Fairfax, VA. Faza Service replaces stuck main valves and leaking outdoor hose bibs.",
     localNote:
       "If the main valve will not turn, you cannot shut the house down when a line fails. Outdoor spigots take the same beating from winter and garden use. We replace the valve or hose bib and confirm it holds.",
     includes: [
@@ -156,13 +177,13 @@ export const services = [
   },
   {
     slug: "water-treatment",
-    title: "Water Treatment Services",
-    seoTitle: "Water Treatment in Fairfax, VA",
-    excerpt: "Water filtration and softener installation.",
+    title: "Water Filter Installation",
+    seoTitle: "Water Softener Installation in Fairfax, VA",
+    excerpt: "Water filtration and water softener installation.",
     description:
       "We install water filtration and softener systems so the water at the tap is cleaner and pipes pick up less scale.",
     seoDescription:
-      "Water filtration and softener installation in Fairfax, VA. Faza Service installs the system and confirms the plan before work starts.",
+      "Water softener and filtration installation in Fairfax, VA. Faza Service installs the system and confirms the plan before work starts.",
     localNote:
       "Hard water and sediment show up as scale on fixtures and cloudy water at the tap. We install a filter or softener and check that the system is running before we leave.",
     includes: [
@@ -175,13 +196,13 @@ export const services = [
   },
   {
     slug: "water-heater-services",
-    title: "Water Heater Services",
-    seoTitle: "Water Heater Service in Fairfax, VA",
-    excerpt: "Water heater repair, replacement, and installation.",
+    title: "Water Heater Repair",
+    seoTitle: "Water Heater Repair and Installation in Fairfax, VA",
+    excerpt: "No hot water, water heater repair, and replacement.",
     description:
       "We repair water heaters when the unit can be saved, and replace or install a new one when it cannot, including the plumbing connections the job needs.",
     seoDescription:
-      "Water heater repair, replacement, and installation in Fairfax, VA. Faza Service confirms the plan before any work starts.",
+      "Water heater repair and installation in Fairfax, VA for no hot water, rusty water, and old heaters. Faza Service confirms the plan before work starts.",
     localNote:
       "No hot water, rusty water, or a heater at the end of its life are the usual reasons Fairfax homeowners call. We repair the unit when that will last, or replace it and make the plumbing connections the install needs.",
     includes: [
@@ -194,14 +215,13 @@ export const services = [
   },
   {
     slug: "faucet-fixture-replacement",
-    title: "Faucet & Fixture Replacement",
+    title: "Faucet Repair",
     seoTitle: "Faucet Replacement in Fairfax, VA",
-    excerpt:
-      "Professional replacement of faucets, fixtures, and everyday plumbing components.",
+    excerpt: "Leaky kitchen and bathroom faucet replacement.",
     description:
       "We replace leaky or outdated faucets and fixtures with quality parts so your sinks and showers work cleanly again.",
     seoDescription:
-      "Faucet and fixture replacement in Fairfax, VA. Faza Service swaps leaky sinks and showers and quotes the job before any work starts.",
+      "Faucet replacement in Fairfax, VA for dripping kitchen and bathroom faucets. Faza Service installs the new fixture and checks for leaks.",
     localNote:
       "A dripping faucet wastes water and stains the sink. For Northern Virginia homes we replace the fixture, reconnect the supply lines, and check for leaks before we leave.",
     includes: [
@@ -214,13 +234,13 @@ export const services = [
   },
   {
     slug: "garbage-disposal",
-    title: "Garbage Disposal",
-    seoTitle: "Garbage Disposal in Fairfax, VA",
-    excerpt: "Garbage disposal replacement and installation for your kitchen.",
+    title: "Garbage Disposal Repair",
+    seoTitle: "Garbage Disposal Installation in Fairfax, VA",
+    excerpt: "Jammed, leaking, or dead garbage disposal replacement.",
     description:
       "We install and replace garbage disposals so your kitchen sink drains smoothly and quietly.",
     seoDescription:
-      "Garbage disposal installation and replacement in Fairfax, VA. Faza Service fits a new unit so the kitchen sink drains quietly.",
+      "Garbage disposal installation and replacement in Fairfax, VA. Faza Service replaces a jammed or leaking disposal so the kitchen sink drains.",
     localNote:
       "When a disposal jams, leaks, or will not turn on, replacement is often cleaner than another repair. We install the new unit and confirm the sink drains before we pack up.",
     includes: [
@@ -235,29 +255,34 @@ export const services = [
 
 export const faqs = [
   {
-    question: "Where does Faza Service work?",
+    question: "Do you have a plumber in Fairfax, VA?",
     answer:
-      "Faza Service provides residential plumbing in Northern Virginia. Call (571) 309-2341 and we will confirm the visit.",
+      "Yes. Faza Service is a residential plumber for homes in Fairfax and nearby Northern Virginia. Call (571) 309-2341 and we will confirm the visit.",
   },
   {
-    question: "How does plumbing pricing work?",
+    question: "Which communities do you visit?",
     answer:
-      "Every home is different, so we don’t list set prices. We look at the job and send a clear estimate before any work begins. Parts and extra repairs are confirmed with you first.",
+      "We visit homes in Fairfax, Vienna, Oakton, Arlington, Great Falls, Ashburn, Sterling, South Riding, Manassas, Clifton, Woodbridge, and the other Northern Virginia communities on our service area page. We do not have a separate office in each community.",
   },
   {
-    question: "What plumbing work do you do?",
+    question: "Do you offer drain cleaning for clogged sinks and toilets?",
     answer:
-      "We replace faucets and fixtures, repair and install water heaters, install garbage disposals, rebuild and replace toilets, repair and install sump pumps, clear main line and fixture clogs, test water pressure and install PRVs and booster pumps, replace main shut-off valves and hose bibs, and install water filtration and softeners.",
+      "Yes. We clear clogged kitchen sinks, bathroom drains, toilets, and main line drains, then tell you what caused the backup.",
+  },
+  {
+    question: "Can you repair a water heater that has no hot water?",
+    answer:
+      "Yes. We repair a water heater when the unit can be saved, and replace it when it cannot. You get the estimate before any work starts.",
+  },
+  {
+    question: "Do you fix leaky faucets and running toilets?",
+    answer:
+      "Yes. We replace dripping kitchen and bathroom faucets and repair running toilets, weak flushes, and leaks at the base.",
   },
   {
     question: "Will I know the cost before work starts?",
     answer:
-      "Yes. We confirm the estimate with you before any work begins. If the job grows, we tell you before we start extra work.",
-  },
-  {
-    question: "How do I request a plumbing quote?",
-    answer:
-      "Call (571) 309-2341 or send the quote form. We reply the same business day with a clear estimate.",
+      "Yes. We do not list set prices. We look at the job and confirm the estimate with you before any work begins.",
   },
 ];
 

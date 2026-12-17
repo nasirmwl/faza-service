@@ -3,11 +3,15 @@ import {
   AboutSection,
   BudgetCta,
   Hero,
+  HomeFaq,
   HomeTrustBar,
+  ServiceAreaSection,
   ServicesSection,
   WhyUsSection,
 } from "@/components/home";
+import { JsonLd } from "@/components/json-ld";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -16,6 +20,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqJsonLd()} />
       <Hero />
       <RevealOnScroll>
         <ServicesSection />
@@ -27,6 +32,12 @@ export default function Home() {
         <AboutSection />
       </RevealOnScroll>
       <HomeTrustBar />
+      <RevealOnScroll>
+        <ServiceAreaSection />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <HomeFaq />
+      </RevealOnScroll>
       <RevealOnScroll>
         <BudgetCta />
       </RevealOnScroll>

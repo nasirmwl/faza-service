@@ -57,7 +57,7 @@ export default async function ServiceDetailPage({
           ]),
         ]}
       />
-      <PageHero eyebrow={servicesPage.detailEyebrow} title={service.title} description={service.excerpt} />
+      <PageHero eyebrow={servicesPage.detailEyebrow} title={service.seoTitle} description={service.excerpt} />
       <section className="py-20">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
@@ -82,7 +82,7 @@ export default async function ServiceDetailPage({
               <div className="relative mb-10 overflow-hidden rounded-[24px]">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt={`${service.seoTitle}`}
                   width={1180}
                   height={760}
                   className="h-auto w-full object-cover"

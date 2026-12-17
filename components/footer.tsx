@@ -41,9 +41,17 @@ export async function Footer() {
                 {footer.text}
               </p>
             </div>
-            <Button href="/quote" arrow>
-              {footer.button}
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button href="/quote" arrow>
+                {footer.button}
+              </Button>
+              <a
+                href={phoneHref(settings.phone)}
+                className="inline-flex items-center justify-center rounded-xl border border-navy px-[38px] py-[26px] text-lg font-bold leading-none text-navy"
+              >
+                Call {settings.phone}
+              </a>
+            </div>
           </div>
         </Container>
       </div>
@@ -53,7 +61,7 @@ export async function Footer() {
           <div>
             <p className="mb-4 text-lg font-bold">{footer.menuTitle}</p>
             <div className="grid gap-y-3">
-              {nav.map((item) => (
+              {[...nav, { href: "/service-area", label: "Service area" }].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

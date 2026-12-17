@@ -5,6 +5,8 @@ import { Container } from "@/components/ui";
 import { EnvelopeIcon, PhoneIcon, PinIcon } from "@/components/icons";
 import { getContent } from "@/lib/content";
 import { phoneHref } from "@/lib/content-defaults";
+import { serviceAreas } from "@/lib/site";
+import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { contact } = await getContent();
@@ -54,6 +56,14 @@ export default async function ContactPage() {
                   <h2 className="text-[22px] font-bold">{contact.locationLabel}</h2>
                 </div>
                 <address className="text-lg not-italic">{settings.location}</address>
+                <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] font-medium text-ink">
+                  {serviceAreas.map((area) => (
+                    <li key={area}>{area}, VA</li>
+                  ))}
+                </ul>
+                <Link href="/service-area" className="mt-4 inline-block font-bold text-blue">
+                  Service area details
+                </Link>
               </div>
             </div>
             <SiteQuoteForm />

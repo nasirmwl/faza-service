@@ -14,15 +14,15 @@ export const defaults = {
     promoTitle: site.contactStripPromo.title,
     promoDetail: site.contactStripPromo.detail,
     highlights: site.contactStripHighlights,
-    seoTitle: "Plumber in Northern Virginia | Faza Service",
+    seoTitle: "Plumber in Fairfax, VA | Faza Service",
     seoDescription:
-      "Fairfax plumber for drains, leaks, water heaters, faucets, and toilets. Free estimates before work starts. Call (571) 309-2341.",
+      "Fairfax plumber for drain cleaning, water heater installation, faucet replacement, and toilet repair. Free estimates. Call (571) 309-2341.",
   },
   home: {
     hero: {
       badge: "Free estimates",
-      title: "Your Trusted Local Plumbing Company in Northern Virginia",
-      subtitle: "Quality plumbing for Northern Virginia homes. Careful work you can trust.",
+      title: "Plumber in Fairfax, VA",
+      subtitle: "Drain cleaning, leaky faucets, water heater repair, and toilet repair for Northern Virginia homes.",
       promo: "Tell us what you need. We’ll send a free estimate before any work starts.",
       primaryButton: "Get a quote",
       secondaryButton: "More about us",
@@ -39,8 +39,8 @@ export const defaults = {
     },
     about: {
       label: "About",
-      title: "Your Trusted Local Plumbing Company in Northern Virginia",
-      tagline: "Reliable plumbing. Clear estimates. Service you can trust.",
+      title: "A Family-Owned Plumber in Fairfax",
+      tagline: "Drain cleaning, water heaters, and faucet repair you can trust.",
       paragraph1:
         "At Faza Service, we’re proud to serve Northern Virginia with dependable plumbing solutions, quality workmanship, and the personal care of a local, family-owned business.",
       paragraph2: "We treat every home with respect and every customer like a neighbor.",
@@ -72,9 +72,9 @@ export const defaults = {
       ],
     },
     services: {
-      label: "Our Services",
-      title: "Plumbing Services",
-      text: "Reliable plumbing for Northern Virginia homes, from small repairs to essential replacements.",
+      label: "Plumbing services",
+      title: "Drain Cleaning, Leaks, and Water Heaters",
+      text: "Residential plumbing in Fairfax, VA, from clogged drains and leaky faucets to water heater and toilet repair.",
       learnMore: "Learn more",
       button: "Our services",
     },
@@ -95,13 +95,13 @@ export const defaults = {
     },
   },
   about: {
-    seoTitle: "About Our Fairfax Plumber",
+    seoTitle: "Family-Owned Plumber in Fairfax, VA",
     seoDescription:
-      "Faza Service is a Northern Virginia plumber focused on clear estimates, clear communication, and careful work in your home.",
+      "Faza Service is a family-owned local plumber in Fairfax for drain cleaning, faucet repair, water heaters, and toilet repair across Northern Virginia.",
     eyebrow: "About us",
-    title: "Local Service. Personal Care.",
+    title: "A Family-Owned Local Plumber",
     description:
-      "Faza Service is a Fairfax plumber here for reliable work, clear estimates, and attention to every detail.",
+      "Faza Service is a family-owned plumbing business in Fairfax. We live and work in Northern Virginia, and the same local team comes to your home.",
     tagline: "Your home deserves quality work.",
     ctaTitle: "Ready when you are",
     ctaText: "Tell us what needs fixing. We’ll inspect, quote, and schedule a visit that fits your week.",
@@ -112,10 +112,10 @@ export const defaults = {
   servicesPage: {
     seoTitle: "Plumbing Services in Fairfax, VA",
     seoDescription:
-      "Residential plumbing in Fairfax, VA: drains, water heaters, faucets, toilets, sump pumps, disposals, and valve work.",
-    eyebrow: "Our Services",
-    title: "Plumbing Services",
-    description: "Residential plumbing in Fairfax, from small repairs to essential replacements.",
+      "Fairfax plumbing: drain cleaning, water heater installation, faucet replacement, toilet repair, PRV installation, and garbage disposal installation.",
+    eyebrow: "Fairfax plumber",
+    title: "Plumbing Services in Fairfax",
+    description: "Drain cleaning, water heaters, faucets, and toilets for homes in Fairfax, VA.",
     detailEyebrow: "Fairfax plumbing",
     detailHeading: "What this visit covers",
     detailClosing:
@@ -125,9 +125,9 @@ export const defaults = {
   services: { items: services },
   plans: { items: plans },
   contact: {
-    seoTitle: "Contact a Fairfax Plumber",
+    seoTitle: "Contact a Plumber in Fairfax, VA",
     seoDescription:
-      "Call (571) 309-2341 or email fazaplumbing@gmail.com. Faza Service is in Northern Virginia and replies the same business day.",
+      "Call a Fairfax plumber at (571) 309-2341. Faza Service handles drain cleaning, faucet leaks, and water heaters across Northern Virginia.",
     eyebrow: "Contact",
     title: "Contact our expert plumber today",
     description: "Call, email, or send a project brief. We’ll get back the same business day.",
@@ -136,9 +136,9 @@ export const defaults = {
     locationLabel: "Our location",
   },
   quote: {
-    seoTitle: "Get a Plumbing Quote in Fairfax",
+    seoTitle: "Free Plumbing Estimate in Fairfax, VA",
     seoDescription:
-      "Request a plumbing quote in Fairfax, VA. Tell Faza Service what you need and get a clear estimate before any work starts. Call (571) 309-2341.",
+      "Request a free plumbing estimate in Fairfax, VA for drain cleaning, a leak, or water heater repair. Call (571) 309-2341.",
     badge: "Get a quote",
     title: "Get a clear plumbing quote today",
     text: "Call {phone} or send the form — we’ll reply with a clear estimate.",
@@ -146,7 +146,7 @@ export const defaults = {
     backgroundMobile: "/assets/images/testimonials-bg-mobile.jpg",
   },
   footer: {
-    title: "Need a Plumber?",
+    title: "Need a Plumber in Fairfax?",
     text: "Get reliable plumbing service for your home today.",
     button: "Get a Quote",
     menuTitle: "Menu",

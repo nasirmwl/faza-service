@@ -1,5 +1,5 @@
 import type { Content } from "@/lib/content-defaults";
-import { faqs } from "@/lib/site";
+import { faqs, serviceAreas } from "@/lib/site";
 
 const telephone = (phone: string) => `+1${phone.replace(/\D/g, "")}`;
 
@@ -14,17 +14,25 @@ export function getSiteUrl() {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercel) return `https://${vercel}`;
 
+  if (process.env.NODE_ENV === "production") return "https://www.fazaservice.com";
+
   return "http://localhost:3000";
 }
 
-const areaServed = {
-  "@type": "City",
-  name: "Fairfax",
-  containedInPlace: {
-    "@type": "State",
-    name: "Virginia",
+const areaServed = [
+  ...serviceAreas.map((name) => ({
+    "@type": "City",
+    name,
+    containedInPlace: {
+      "@type": "State",
+      name: "Virginia",
+    },
+  })),
+  {
+    "@type": "AdministrativeArea",
+    name: "Northern Virginia",
   },
-};
+];
 
 export function businessJsonLd({ settings, services, plans }: Content) {
   const url = getSiteUrl();
@@ -34,7 +42,7 @@ export function businessJsonLd({ settings, services, plans }: Content) {
     "@type": "Plumber",
     name: settings.name,
     description:
-      "Residential plumber in Northern Virginia for drains, leaks, water heaters, faucets, toilets, and other home plumbing.",
+      "Fairfax plumber for drain cleaning, leaky faucets, water heater repair, toilet repair, sump pumps, and garbage disposals in Northern Virginia.",
     url,
     image: `${url}/assets/images/hero-plumber.jpg`,
     logo: `${url}/assets/logo/logo-dark.png`,
@@ -74,7 +82,7 @@ export function serviceJsonLd(service: Content["services"]["items"][number], set
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.title,
+    name: service.seoTitle,
     serviceType: service.title,
     description: service.seoDescription,
     url: `${url}/services/${service.slug}`,

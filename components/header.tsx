@@ -9,7 +9,7 @@ import {
   CloseIcon,
   MenuIcon,
 } from "./icons";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 export function Header({ logo }: { logo?: string }) {
   const pathname = usePathname();
@@ -71,7 +71,10 @@ export function Header({ logo }: { logo?: string }) {
               </Link>
             ))}
           </nav>
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-5 lg:flex">
+            <a href={site.phoneHref} className="text-base font-bold text-navy hover:text-accent">
+              {site.phone}
+            </a>
             <Button href="/quote" size="sm" arrow>
               Get a Quote
             </Button>
@@ -90,6 +93,12 @@ export function Header({ logo }: { logo?: string }) {
       {open ? (
         <div className="border-t border-line bg-white lg:hidden">
           <Container className="flex flex-col gap-1 py-6">
+            <a
+              href={site.phoneHref}
+              className="rounded-xl bg-navy px-3 py-3 text-lg font-bold text-white"
+            >
+              Call {site.phone}
+            </a>
             {[...nav, { href: "/quote", label: "Get a Quote" }].map((item) => (
               <Link
                 key={item.href}

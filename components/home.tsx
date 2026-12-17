@@ -9,6 +9,7 @@ import {
 } from "@/components/icons";
 import { phoneHref } from "@/lib/content-defaults";
 import { getContent } from "@/lib/content";
+import { faqs, serviceAreas } from "@/lib/site";
 
 export async function Hero() {
   const { home, settings } = await getContent();
@@ -306,7 +307,7 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
               <div className="relative h-[112px] overflow-hidden sm:h-[220px]">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt={`${service.title} in Fairfax, VA`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 1024px) 50vw, 388px"
@@ -474,6 +475,72 @@ export async function BudgetCta() {
               </p>
             </div>
           </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function ServiceAreaSection() {
+  return (
+    <section className="bg-paper py-20 lg:py-[100px]">
+      <Container>
+        <div className="mx-auto mb-10 max-w-[720px] text-center">
+          <p className="mb-4 text-lg font-bold text-navy">Service area</p>
+          <h2 className="mb-4 text-[34px] font-extrabold leading-[1.2] md:text-[42px]">
+            A plumber for Fairfax and nearby homes
+          </h2>
+          <p>
+            We visit homes in these Northern Virginia communities. Call and we will confirm the appointment before we come out.
+          </p>
+        </div>
+        <ul className="mx-auto grid max-w-[960px] gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {serviceAreas.map((area) => (
+            <li
+              key={area}
+              className="rounded-2xl border border-line bg-white px-4 py-3 text-center text-base font-bold text-ink"
+            >
+              {area}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center">
+          <Link href="/service-area" className="text-lg font-bold text-blue">
+            See the full service area
+          </Link>
+        </p>
+      </Container>
+    </section>
+  );
+}
+
+export function HomeFaq() {
+  return (
+    <section className="bg-white py-20 lg:py-[100px]">
+      <Container className="max-w-[860px]">
+        <div className="mb-10 text-center">
+          <p className="mb-4 text-lg font-bold text-navy">Common questions</p>
+          <h2 className="text-[34px] font-extrabold leading-[1.2] md:text-[42px]">
+            Fairfax plumbing, answered
+          </h2>
+        </div>
+        <div className="space-y-3">
+          {faqs.map((item) => (
+            <details
+              key={item.question}
+              className="group rounded-2xl border border-line bg-paper px-5 py-4 open:bg-white open:shadow-[0_8px_24px_rgba(26,56,106,0.06)]"
+            >
+              <summary className="cursor-pointer list-none text-lg font-bold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-4">
+                  {item.question}
+                  <span aria-hidden className="text-navy transition group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="pt-3 text-[15px] leading-relaxed text-muted">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </Container>
     </section>

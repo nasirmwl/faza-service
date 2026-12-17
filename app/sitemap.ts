@@ -6,7 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const { services } = await getContent();
 
-  const staticPaths = ["", "/about", "/services", "/contact", "/quote"];
+  const staticPaths = ["", "/about", "/services", "/service-area", "/contact", "/quote"];
 
   return [
     ...staticPaths.map((path) => ({
