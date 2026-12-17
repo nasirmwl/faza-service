@@ -4,7 +4,6 @@ import {
   BudgetCta,
   Hero,
   HomeFaq,
-  HomeTrustBar,
   ServiceAreaSection,
   ServicesSection,
   WhyUsSection,
@@ -31,7 +30,6 @@ export default function Home() {
       <RevealOnScroll>
         <AboutSection />
       </RevealOnScroll>
-      <HomeTrustBar />
       <RevealOnScroll>
         <ServiceAreaSection />
       </RevealOnScroll>

@@ -124,8 +124,8 @@ export default async function ServiceDetailPage({
                   height={400}
                   className="h-44 w-full object-cover"
                 />
-                <div className="p-6">
-                  <h3 className="text-xl font-bold !text-white">{item.title}</h3>
+                <div className="bg-accent p-6">
+                  <h3 className="text-xl font-bold !text-navy">{item.title}</h3>
                 </div>
               </Link>
             ))}

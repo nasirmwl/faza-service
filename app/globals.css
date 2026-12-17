@@ -52,7 +52,7 @@ html {
 
 body {
   background: #102445;
-  color: #d5deea;
+  color: #8ea3bb;
   font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
@@ -65,7 +65,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: #f4f7fb;
+  color: #ffffff;
   font-weight: 700;
 }
 

@@ -104,15 +104,15 @@ export async function Hero() {
                 <HeadsetIcon className="h-6 w-6 text-accent" />
               </span>
               <div className="min-w-0">
-                <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
+                <p className="mb-0.5 text-[11px] font-bold uppercase tracking-wide !text-navy md:text-xs">
                   {contactStrip.eyebrow}
                 </p>
-                <h2 className="text-lg font-bold leading-none text-ink md:text-xl">
+                <h2 className="text-lg font-bold leading-none !text-ink md:text-xl">
                   {contactStrip.title}
                 </h2>
               </div>
             </div>
-            <p className="mb-3 text-[13px] leading-snug text-muted md:mb-4 md:text-sm">
+            <p className="mb-3 text-[13px] leading-snug !text-slate md:mb-4 md:text-sm">
               {contactStrip.text}
             </p>
             <div className="space-y-2">
@@ -139,10 +139,10 @@ export async function Hero() {
                     <Icon className="h-4 w-4 text-accent transition group-hover:text-white" />
                   </span>
                   <span className="min-w-0">
-                    <span className="mb-1 block text-[11px] font-bold uppercase leading-none tracking-wide text-navy">
+                    <span className="mb-1 block text-[11px] font-bold uppercase leading-none tracking-wide !text-navy">
                       {label}
                     </span>
-                    <span className="block truncate text-sm font-semibold leading-tight text-ink group-hover:text-navy">
+                    <span className="block truncate text-sm font-semibold leading-tight !text-ink group-hover:!text-navy">
                       {value}
                     </span>
                   </span>
@@ -152,15 +152,16 @@ export async function Hero() {
           </div>
 
           <div className="flex flex-col justify-start border-b border-line bg-ice p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-navy md:text-xs">
-              {settings.promoEyebrow}
-            </p>
-            <p className="mb-2 max-w-[22rem] text-xl font-extrabold leading-tight text-navy md:text-[22px] lg:text-2xl">
-              {settings.promoTitle}
-            </p>
-            <p className="mb-4 text-sm text-muted md:text-[15px]">
-              {settings.promoDetail}
-            </p>
+            {settings.promoTitle ? (
+              <p className="mb-2 max-w-[22rem] text-xl font-extrabold leading-tight !text-navy md:text-[22px] lg:text-2xl">
+                {settings.promoTitle}
+              </p>
+            ) : null}
+            {settings.promoDetail ? (
+              <p className="mb-4 text-sm !text-slate md:text-[15px]">
+                {settings.promoDetail}
+              </p>
+            ) : null}
             <ul className="space-y-2.5">
               {settings.highlights.map((item) => (
                 <li
@@ -323,13 +324,13 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
                   sizes="(max-width: 1024px) 50vw, 388px"
                 />
               </div>
-              <div className="relative flex flex-1 flex-col px-3 pb-4 pt-9 text-center sm:px-[30px] sm:pb-[42px] sm:pt-[72px]">
+              <div className="relative flex flex-1 flex-col bg-accent px-3 pb-4 pt-9 text-center sm:px-[30px] sm:pb-[42px] sm:pt-[72px]">
                 <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(22,28,36,0.08)] sm:h-[100px] sm:w-[100px] sm:rounded-3xl">
                   <img src={service.icon} alt="" className="h-8 w-8 sm:h-14 sm:w-14" />
                 </div>
-                <h3 className="mb-1 text-sm font-bold leading-tight !text-white sm:text-2xl">{service.title}</h3>
-                <p className="mb-3 text-xs leading-snug text-white/80 sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
-                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold text-blue sm:gap-2 sm:text-base">
+                <h3 className="mb-1 text-sm font-bold leading-tight !text-navy sm:text-2xl">{service.title}</h3>
+                <p className="mb-3 text-xs leading-snug !text-navy sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
+                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold !text-navy sm:gap-2 sm:text-base">
                   {intro.learnMore}
                   <span aria-hidden className="text-base leading-none sm:text-xl">
                     →
@@ -343,27 +344,6 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
           <Button href="/services" arrow>
             {intro.button}
           </Button>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export async function HomeTrustBar() {
-  const { trustBar } = (await getContent()).home;
-
-  return (
-    <section className="border-y border-white/10 bg-[#102445] py-10 lg:py-12">
-      <Container>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {trustBar.map((item) => (
-            <div key={item.label} className="text-center lg:text-left">
-              <p className="mb-1 text-[32px] font-extrabold leading-none text-white md:text-[36px]">
-                {item.value}
-              </p>
-              <p className="text-sm leading-snug text-white/70 md:text-[15px]">{item.label}</p>
-            </div>
-          ))}
         </div>
       </Container>
     </section>
@@ -540,15 +520,15 @@ export function HomeFaq() {
               key={item.question}
               className="group rounded-2xl border border-[#e6b43d] bg-accent px-5 py-4 open:bg-accent open:shadow-[0_8px_24px_rgba(26,56,106,0.06)]"
             >
-              <summary className="cursor-pointer list-none text-lg font-bold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+              <summary className="cursor-pointer list-none text-lg font-bold !text-navy marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
                   {item.question}
-                  <span aria-hidden className="text-navy transition group-open:rotate-45">
+                  <span aria-hidden className="!text-navy transition group-open:rotate-45">
                     +
                   </span>
                 </span>
               </summary>
-              <p className="pt-3 text-[15px] leading-relaxed text-muted">{item.answer}</p>
+              <p className="pt-3 text-[15px] leading-relaxed !text-navy">{item.answer}</p>
             </details>
           ))}
         </div>
