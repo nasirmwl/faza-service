@@ -20,7 +20,8 @@ export const site = {
   google: {
     profile:
       "https://www.google.com/maps/place/Faza+Service+LLC/@38.836157,-77.288942,17z/data=!4m8!3m7!1s0x4370920a560736db:0x4953cf15ffbda1e9!8m2!3d38.836157!4d-77.288942!9m1!1b1!16s%2Fg%2F11_1yk21wv",
-    writeReview: "https://share.google/543MByYU6yGSJliNt",
+    writeReview:
+      "https://search.google.com/local/writereview?placeid=ChIJ2zYHVgqScEMR6aG9_xXPU0k",
   },
 };
 
