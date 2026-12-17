@@ -32,30 +32,30 @@ export default async function ContactPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="space-y-6">
-              <div className="rounded-[24px] border border-line bg-white p-8">
+              <div className="rounded-[24px] border border-[#b7d4f2] bg-[#d4e7fa] p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <EnvelopeIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">{contact.emailLabel}</h2>
+                  <h2 className="text-[22px] font-bold !text-ink">{contact.emailLabel}</h2>
                 </div>
-                <a href={`mailto:${settings.email}`} className="text-lg font-medium hover:text-ink">
+                <a href={`mailto:${settings.email}`} className="text-lg font-medium text-ink">
                   {settings.email}
                 </a>
               </div>
-              <div className="rounded-[24px] border border-line bg-white p-8">
+              <div className="rounded-[24px] border border-[#b7d4f2] bg-[#d4e7fa] p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <PhoneIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">{contact.phoneLabel}</h2>
+                  <h2 className="text-[22px] font-bold !text-ink">{contact.phoneLabel}</h2>
                 </div>
-                <a href={phoneHref(settings.phone)} className="text-lg font-medium hover:text-ink">
+                <a href={phoneHref(settings.phone)} className="text-lg font-medium text-ink">
                   {settings.phone}
                 </a>
               </div>
-              <div className="rounded-[24px] border border-line bg-white p-8">
+              <div className="rounded-[24px] border border-[#b7d4f2] bg-[#d4e7fa] p-8">
                 <div className="mb-3 flex items-center gap-3">
                   <PinIcon className="h-6 w-6 text-accent" />
-                  <h2 className="text-[22px] font-bold">{contact.locationLabel}</h2>
+                  <h2 className="text-[22px] font-bold !text-ink">{contact.locationLabel}</h2>
                 </div>
-                <address className="text-lg not-italic">{settings.location}</address>
+                <address className="text-lg not-italic text-ink">{settings.location}</address>
                 <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[15px] font-medium text-ink">
                   {serviceAreas.map((area) => (
                     <li key={area}>{area}, VA</li>

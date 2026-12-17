@@ -17,7 +17,7 @@ export async function Hero() {
 
   return (
     <section className="relative overflow-hidden pb-8 pt-0">
-      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-b-[24px] bg-white">
+      <div className="relative mx-auto max-w-[1395px] overflow-hidden rounded-b-[24px] border border-t-0 border-white bg-[#102445]">
         <div className="relative min-h-[560px] sm:min-h-[640px] lg:min-h-[820px]">
           <div
             className="hero-load-item absolute inset-0"
@@ -97,10 +97,10 @@ export async function Hero() {
       </div>
 
       <Container className="relative z-10 mt-4 md:-mt-10">
-        <div className="grid overflow-hidden rounded-[24px] border border-line bg-white lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch">
-          <div className="flex flex-col justify-start border-b border-line bg-paper/40 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
+        <div className="grid overflow-hidden rounded-[24px] border border-line bg-[#d4e7fa] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch">
+          <div className="flex flex-col justify-start border-b border-line bg-[#d4e7fa] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
             <div className="mb-3 flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_6px_18px_rgba(26,56,106,0.07)] ring-1 ring-line/80">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eef6fd] shadow-[0_6px_18px_rgba(26,56,106,0.07)] ring-1 ring-line/80">
                 <HeadsetIcon className="h-6 w-6 text-accent" />
               </span>
               <div className="min-w-0">
@@ -133,7 +133,7 @@ export async function Hero() {
                 <a
                   key={label}
                   href={href}
-                  className="group grid h-[3.75rem] grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-3 rounded-xl border border-line bg-white px-3 transition hover:border-blue/40 hover:shadow-[0_8px_22px_rgba(26,56,106,0.07)]"
+                  className="group grid h-[3.75rem] grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-3 rounded-xl border border-[#b7d4f2] bg-[#c5dff6] px-3 transition hover:border-blue/40 hover:shadow-[0_8px_22px_rgba(26,56,106,0.07)]"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ice transition group-hover:bg-navy">
                     <Icon className="h-4 w-4 text-accent transition group-hover:text-white" />
@@ -197,8 +197,8 @@ export async function AboutSection() {
     <section className="py-20 lg:py-[120px]">
       <Container>
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
-          <p className="text-lg font-bold text-navy lg:hidden">{about.label}</p>
-          <div className="overflow-hidden rounded-[24px]">
+          <p className="text-lg font-bold text-accent lg:hidden">{about.label}</p>
+          <div className="overflow-hidden rounded-[24px] border border-white">
             <Image
               src={about.image}
               alt={about.imageAlt}
@@ -209,11 +209,21 @@ export async function AboutSection() {
             />
           </div>
           <div>
-            <p className="mb-4 hidden text-lg font-bold text-navy lg:block">{about.label}</p>
+            <p className="mb-4 hidden text-lg font-bold text-accent lg:block">{about.label}</p>
             <h2 className="mb-6 max-w-[540px] text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
               {about.title}
             </h2>
-            <p className="mb-5 text-lg font-semibold text-ink">
+            <ul className="mb-6 flex flex-wrap gap-2">
+              {(about.points ?? []).map((point) => (
+                <li
+                  key={point}
+                  className="rounded-full bg-ice px-4 py-2 text-sm font-bold text-navy"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <p className="mb-5 text-lg font-semibold text-white">
               {about.tagline}
             </p>
             <p className="mb-5">
@@ -239,8 +249,8 @@ export async function WhyUsSection() {
     <section className="py-20 lg:py-[100px]">
       <Container>
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-14 xl:gap-16">
-          <p className="text-lg font-bold text-navy lg:hidden">{whyUs.label}</p>
-          <div className="relative min-h-[280px] overflow-hidden rounded-[24px] sm:min-h-[360px] lg:order-2 lg:h-full lg:min-h-[300px]">
+          <p className="text-lg font-bold text-accent lg:hidden">{whyUs.label}</p>
+          <div className="relative min-h-[280px] overflow-hidden rounded-[24px] border border-white sm:min-h-[360px] lg:order-2 lg:h-full lg:min-h-[300px]">
             <Image
               src={whyUs.image}
               alt={whyUs.imageAlt}
@@ -251,7 +261,7 @@ export async function WhyUsSection() {
             />
           </div>
           <div className="flex flex-col justify-center lg:order-1">
-            <p className="mb-6 hidden text-lg font-bold text-navy lg:mb-8 lg:block">
+            <p className="mb-6 hidden text-lg font-bold text-accent lg:mb-8 lg:block">
               {whyUs.label}
             </p>
             <div className="mb-8 space-y-7 lg:mb-10 lg:space-y-8">
@@ -286,11 +296,11 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
   const intro = content.home.services;
 
   return (
-    <section className="rounded-t-[24px] bg-paper pt-20 pb-12 lg:pt-[120px] lg:pb-14">
+    <section className="rounded-t-[24px] bg-[#102445] pt-20 pb-12 lg:pt-[120px] lg:pb-14">
       <Container>
         {hideIntro ? null : (
         <div className="mx-auto mb-16 max-w-[640px] text-center">
-          <p className="mb-4 text-lg font-bold text-navy">{intro.label}</p>
+          <p className="mb-4 text-lg font-bold text-accent">{intro.label}</p>
           <h2 className="mb-4 text-[34px] font-extrabold leading-[1.26] md:text-[42px]">
             {intro.title}
           </h2>
@@ -302,7 +312,7 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(22,28,36,0.06)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[24px]"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white bg-[#12305f] shadow-[0_2px_8px_rgba(22,28,36,0.06)] transition-transform duration-300 hover:-translate-y-1 sm:rounded-[24px]"
             >
               <div className="relative h-[112px] overflow-hidden sm:h-[220px]">
                 <Image
@@ -317,8 +327,8 @@ export async function ServicesSection({ hideIntro = false }: { hideIntro?: boole
                 <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(22,28,36,0.08)] sm:h-[100px] sm:w-[100px] sm:rounded-3xl">
                   <img src={service.icon} alt="" className="h-8 w-8 sm:h-14 sm:w-14" />
                 </div>
-                <h3 className="mb-1 text-sm font-bold leading-tight sm:text-2xl">{service.title}</h3>
-                <p className="mb-3 text-xs leading-snug sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
+                <h3 className="mb-1 text-sm font-bold leading-tight !text-white sm:text-2xl">{service.title}</h3>
+                <p className="mb-3 text-xs leading-snug text-white/80 sm:mb-6 sm:text-base sm:leading-normal">{service.excerpt}</p>
                 <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-bold text-blue sm:gap-2 sm:text-base">
                   {intro.learnMore}
                   <span aria-hidden className="text-base leading-none sm:text-xl">
@@ -343,15 +353,15 @@ export async function HomeTrustBar() {
   const { trustBar } = (await getContent()).home;
 
   return (
-    <section className="border-y border-line bg-white py-10 lg:py-12">
+    <section className="border-y border-white/10 bg-[#102445] py-10 lg:py-12">
       <Container>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {trustBar.map((item) => (
             <div key={item.label} className="text-center lg:text-left">
-              <p className="mb-1 text-[32px] font-extrabold leading-none text-navy md:text-[36px]">
+              <p className="mb-1 text-[32px] font-extrabold leading-none text-white md:text-[36px]">
                 {item.value}
               </p>
-              <p className="text-sm leading-snug text-muted md:text-[15px]">{item.label}</p>
+              <p className="text-sm leading-snug text-white/70 md:text-[15px]">{item.label}</p>
             </div>
           ))}
         </div>
@@ -366,9 +376,9 @@ export async function BudgetCta() {
   const phoneLink = phoneHref(settings.phone);
 
   return (
-    <section className="bg-paper py-20 lg:py-[80px]">
+    <section className="bg-[#102445] py-20 lg:py-[80px]">
       <Container className="max-w-[1395px] max-[390px]:px-4">
-        <div className="relative overflow-hidden rounded-[24px] border border-navy/10 bg-[#12305f] px-4 py-8 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+        <div className="relative overflow-hidden rounded-[24px] border border-white bg-[#12305f] px-4 py-8 text-white shadow-[0_24px_60px_rgba(26,56,106,0.22)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[52%]">
             <Image
               src={banner.background}
@@ -483,10 +493,10 @@ export async function BudgetCta() {
 
 export function ServiceAreaSection() {
   return (
-    <section className="bg-paper py-20 lg:py-[100px]">
+    <section className="bg-[#102445] py-20 lg:py-[100px]">
       <Container>
         <div className="mx-auto mb-10 max-w-[720px] text-center">
-          <p className="mb-4 text-lg font-bold text-navy">Service area</p>
+          <p className="mb-4 text-lg font-bold text-accent">Service area</p>
           <h2 className="mb-4 text-[34px] font-extrabold leading-[1.2] md:text-[42px]">
             A plumber for Fairfax and nearby homes
           </h2>
@@ -498,7 +508,7 @@ export function ServiceAreaSection() {
           {serviceAreas.map((area) => (
             <li
               key={area}
-              className="rounded-2xl border border-line bg-white px-4 py-3 text-center text-base font-bold text-ink"
+              className="rounded-2xl border border-[#e6b43d] bg-accent px-4 py-3 text-center text-base font-bold text-ink"
             >
               {area}
             </li>
@@ -516,10 +526,10 @@ export function ServiceAreaSection() {
 
 export function HomeFaq() {
   return (
-    <section className="bg-white py-20 lg:py-[100px]">
+    <section className="bg-[#102445] py-20 lg:py-[100px]">
       <Container className="max-w-[860px]">
         <div className="mb-10 text-center">
-          <p className="mb-4 text-lg font-bold text-navy">Common questions</p>
+          <p className="mb-4 text-lg font-bold text-accent">Common questions</p>
           <h2 className="text-[34px] font-extrabold leading-[1.2] md:text-[42px]">
             Fairfax plumbing, answered
           </h2>
@@ -528,7 +538,7 @@ export function HomeFaq() {
           {faqs.map((item) => (
             <details
               key={item.question}
-              className="group rounded-2xl border border-line bg-paper px-5 py-4 open:bg-white open:shadow-[0_8px_24px_rgba(26,56,106,0.06)]"
+              className="group rounded-2xl border border-[#e6b43d] bg-accent px-5 py-4 open:bg-accent open:shadow-[0_8px_24px_rgba(26,56,106,0.06)]"
             >
               <summary className="cursor-pointer list-none text-lg font-bold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
@@ -552,23 +562,37 @@ export function PageHero({
   title,
   description,
   tagline,
+  points,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   tagline?: string;
+  points?: string[];
 }) {
   return (
     <section className="px-6 pt-6">
-      <div className="mx-auto max-w-[1395px] overflow-hidden rounded-[24px] bg-ice px-6 py-16 text-center md:py-24">
+      <div className="mx-auto max-w-[1395px] overflow-hidden rounded-[24px] border border-white bg-[#16315f] px-6 py-16 text-center text-[#d5deea] md:py-24">
         {eyebrow ? (
           <Badge className="mb-6">{eyebrow}</Badge>
         ) : null}
-        <h1 className="mx-auto max-w-[760px] text-[42px] font-extrabold leading-[1.12] md:text-[56px]">
+        <h1 className="mx-auto max-w-[760px] text-[42px] font-extrabold leading-[1.12] !text-white md:text-[56px]">
           {title}
         </h1>
         {description ? (
           <p className="mx-auto mt-5 max-w-[560px]">{description}</p>
+        ) : null}
+        {points?.length ? (
+          <ul className="mx-auto mt-6 flex flex-wrap justify-center gap-2">
+            {points.map((point) => (
+              <li
+                key={point}
+                className="rounded-full bg-white px-4 py-2 text-sm font-bold text-navy"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
         ) : null}
         {tagline ? (
           <p className="mx-auto mt-4 max-w-[560px] text-lg font-semibold text-ink">

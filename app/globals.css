@@ -51,8 +51,8 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-muted);
+  background: #102445;
+  color: #d5deea;
   font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
@@ -65,8 +65,25 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--color-ink);
+  color: #f4f7fb;
   font-weight: 700;
+}
+
+.bg-white,
+.bg-paper,
+.bg-ice,
+.bg-accent {
+  color: var(--color-muted);
+}
+
+.bg-white :is(h1, h2, h3, h4, h5, h6),
+.bg-paper :is(h1, h2, h3, h4, h5, h6),
+.bg-ice :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-ink);
+}
+
+.bg-accent :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-navy);
 }
 
 input,

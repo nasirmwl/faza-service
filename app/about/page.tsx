@@ -24,12 +24,13 @@ export default async function AboutPage() {
         title={about.title}
         description={about.description}
         tagline={about.tagline}
+        points={about.points}
       />
       <AboutSection />
       <WhyUsSection />
       <section className="pb-24">
         <Container>
-          <div className="overflow-hidden rounded-[24px] bg-ice">
+          <div className="overflow-hidden rounded-[24px] border border-white bg-ice">
             <div className="grid items-center lg:grid-cols-2">
               <div className="p-10 md:p-16">
                 <h2 className="mb-5 text-[34px] font-extrabold md:text-[42px]">

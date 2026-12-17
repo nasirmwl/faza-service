@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({
           </nav>
           <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <div className="relative mb-10 overflow-hidden rounded-[24px]">
+              <div className="relative mb-10 overflow-hidden rounded-[24px] border border-white">
                 <Image
                   src={service.image}
                   alt={`${service.seoTitle}`}
@@ -115,7 +115,7 @@ export default async function ServiceDetailPage({
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="overflow-hidden rounded-[24px] border border-line bg-white"
+                className="overflow-hidden rounded-[24px] border border-white bg-[#12305f]"
               >
                 <Image
                   src={item.image}
@@ -125,7 +125,7 @@ export default async function ServiceDetailPage({
                   className="h-44 w-full object-cover"
                 />
                 <div className="p-6">
-                  <h3 className="text-xl font-bold">{item.title}</h3>
+                  <h3 className="text-xl font-bold !text-white">{item.title}</h3>
                 </div>
               </Link>
             ))}

@@ -38,9 +38,10 @@ export const defaults = {
       button: "Get a quote",
     },
     about: {
-      label: "About",
-      title: "A Family-Owned Plumber in Fairfax",
-      tagline: "Drain cleaning, water heaters, and faucet repair you can trust.",
+      label: "Family-owned",
+      title: "Your trusted local plumber",
+      tagline: "A Fairfax family business. Local people, careful work, and a clear estimate before we start.",
+      points: ["Family-owned", "Locally trusted", "Fully insured"],
       paragraph1:
         "At Faza Service, we’re proud to serve Northern Virginia with dependable plumbing solutions, quality workmanship, and the personal care of a local, family-owned business.",
       paragraph2: "We treat every home with respect and every customer like a neighbor.",
@@ -98,10 +99,11 @@ export const defaults = {
     seoTitle: "Family-Owned Plumber in Fairfax, VA",
     seoDescription:
       "Faza Service is a family-owned local plumber in Fairfax for drain cleaning, faucet repair, water heaters, and toilet repair across Northern Virginia.",
-    eyebrow: "About us",
-    title: "A Family-Owned Local Plumber",
+    eyebrow: "Family-owned & locally trusted",
+    title: "Your trusted local plumber",
     description:
-      "Faza Service is a family-owned plumbing business in Fairfax. We live and work in Northern Virginia, and the same local team comes to your home.",
+      "Faza Service is a family-owned plumbing business in Fairfax. We live here, and the same local team comes to your home.",
+    points: ["Family-owned", "Locally trusted", "Fully insured"],
     tagline: "Your home deserves quality work.",
     ctaTitle: "Ready when you are",
     ctaText: "Tell us what needs fixing. We’ll inspect, quote, and schedule a visit that fits your week.",

@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className="h-full antialiased">
-      <body suppressHydrationWarning className="flex min-h-full flex-col bg-white font-sans">
+      <body suppressHydrationWarning className="flex min-h-full flex-col bg-[#102445] font-sans">
         <JsonLd data={businessJsonLd(content)} />
         <SiteLoader />
         <Header logo={content.settings.logo} />
