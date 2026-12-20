@@ -49,7 +49,6 @@ async function reservePlaceDetailRequest(): Promise<boolean> {
       method: "POST",
       headers: {
         apikey: secret,
-        Authorization: `Bearer ${secret}`,
         "Content-Type": "application/json",
         "Content-Profile": "faza",
         Accept: "application/json",
