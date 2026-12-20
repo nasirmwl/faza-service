@@ -1,8 +1,5 @@
-"use client";
-
-import { useActionState } from "react";
-import { loadGoogleReviews, type GoogleReview, type GoogleReviewsState } from "@/app/google-reviews-action";
 import { Container } from "@/components/ui";
+import { getGooglePlace, type GoogleReview } from "@/lib/google-place";
 import { site } from "@/lib/site";
 
 function GoogleMark() {
@@ -134,11 +131,8 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 const button =
   "inline-flex w-full items-center justify-center rounded-xl px-6 py-[18px] text-base font-bold leading-none sm:w-auto sm:px-[38px] sm:py-[26px] sm:text-lg";
 
-const initialState: GoogleReviewsState = { status: "idle" };
-
-export function GoogleReviews() {
-  const [state, formAction, pending] = useActionState(loadGoogleReviews, initialState);
-  const place = state.status === "ready" ? state.place : null;
+export async function GoogleReviews() {
+  const place = await getGooglePlace();
   const reviews = place?.reviews ?? [];
 
   return (
@@ -161,7 +155,7 @@ export function GoogleReviews() {
               <p className="text-lg font-bold text-accent">{place.reviewCount} Google reviews</p>
             </div>
           ) : null}
-          {state.status === "error" ? (
+          {!place ? (
             <p className="mx-auto mb-6 max-w-[540px] text-[#8ea3bb]">
               Google reviews could not be loaded just now. You can still open them on Google.
             </p>
@@ -173,17 +167,6 @@ export function GoogleReviews() {
             Customer reviews are published on our Google Business Profile. Open Google to read them, or leave your own.
           </p>
           <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            {state.status !== "ready" ? (
-              <form action={formAction} className="w-full sm:w-auto">
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className={`${button} border border-accent bg-accent !text-[#04102a] disabled:opacity-70`}
-                >
-                  {pending ? "Loading Google reviews" : "Show Google Reviews"}
-                </button>
-              </form>
-            ) : null}
             <a
               href={site.google.profile}
               target="_blank"

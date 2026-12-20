@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Rendered on each visit so Google review content is not stored.
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>
